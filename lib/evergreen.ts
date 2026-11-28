@@ -719,7 +719,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       <p>Las remesas son uno de los pilares de la economía familiar nicaragüense: millones de personas en Nicaragua dependen cada mes del dinero que envían familiares desde el exterior. Esta guía explica cuánto se envía, desde qué países, qué opciones existen para transferir dinero y qué debe revisar quien envía o recibe. La información es general y fue verificada con fuentes oficiales en noviembre de 2026; no sustituye la asesoría de una institución financiera.</p>
       <h2>Cuánto dinero reciben las familias nicaragüenses en remesas</h2>
       <p>El Banco Central de Nicaragua (BCN) publica un indicador mensual de remesas en <a href="https://bcn.gob.ni/remesas" target="_blank" rel="noopener noreferrer">bcn.gob.ni/remesas</a>, elaborado a partir de la información que reportan las agencias especializadas y los bancos comerciales. Es la fuente oficial para el monto mensual.</p>
-      <p>Como referencia de magnitud: estimaciones del Diálogo Interamericano sitúan las remesas recibidas por Nicaragua en torno a USD 6,100 millones durante 2025, con proyecciones cercanas a USD 6,700-6,800 millones para 2026. Estas cifras provienen de análisis independientes porque el BCN suspendió en abril de 2025 la publicación de sus informes trimestrales detallados de remesas; conviene verificar siempre el dato vigente directamente en el BCN.</p>
+      <p>Como referencia de magnitud: estimaciones del Diálogo Interamericano sitúan las remesas recibidas por Nicaragua en torno a USD 6,100 millones durante 2025, con proyecciones cercanas a USD 6,700-6,800 millones para 2026. Estas cifras provienen de análisis independientes — el estudio del investigador Manuel Orozco para el Diálogo Interamericano, reportado por <a href="https://www.infobae.com/nicaragua/2026/10/09/la-razon-por-la-que-nicaragua-superara-a-honduras-como-el-pais-mas-dependiente-de-remesas-en-america-latina-en-2026/" target="_blank" rel="noopener noreferrer">Infobae</a> — porque el BCN suspendió en abril de 2025 la publicación de sus informes trimestrales detallados de remesas; conviene verificar siempre el dato vigente directamente en el <a href="https://bcn.gob.ni/remesas" target="_blank" rel="noopener noreferrer">BCN</a>.</p>
       <p>Una consulta ciudadana de septiembre de 2026 (Informe de la Consulta Ciudadana, Hagamos Democracia NIC-CR) encontró que el 39.2% de las personas consultadas afirmaba recibir transferencias desde el exterior. La encuesta es descriptiva y no probabilística, por lo que no permite proyectar ese porcentaje al total de la población.</p>
       <h2>Desde qué países llega el dinero</h2>
       <p>Estados Unidos es, con diferencia, el principal origen de las remesas hacia Nicaragua. Según el último desglose oficial disponible del BCN (primer trimestre de 2025), aproximadamente el 83.8% del dinero recibido provino de Estados Unidos, seguido de Costa Rica (7.5%) y España (5.4%). Los porcentajes pueden variar entre períodos; el detalle por país de origen lo publica el BCN en su indicador mensual.</p>
@@ -788,11 +788,11 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       <p>Si vive en Estados Unidos y necesita usar allí un documento para un trámite en Nicaragua (o al revés), la apostilla es el mecanismo que le da validez internacional. Esta guía explica cómo apostillar documentos emitidos en EE.UU. para presentarlos en Nicaragua, y qué hacer con documentos nicaragüenses que se usarán en Estados Unidos. La información es general; los requisitos exactos dependen del estado y del documento.</p>
       <h2>Qué es la apostilla y cuándo aplica</h2>
       <p>La apostilla es un certificado emitido conforme a la Convención de La Haya de 1961 que autentica la firma y el cargo del funcionario que firmó un documento público, para que ese documento sea reconocido en otro país miembro sin necesidad de legalización consular adicional. Tanto Nicaragua como Estados Unidos son partes de la Convención.</p>
-      <p>Si el documento es un acta de nacimiento, matrimonio o defunción de un estado de EE.UU., un diploma, un poder notarial o cualquier documento público estadounidense, y lo necesita ante una institución nicaragüense, deberá apostillarse en EE.UU. Si el documento es nicaragüense y lo necesita ante una institución estadounidense, se apostilla en Nicaragua (ver nuestra guía de <a href="/guia/apostillar-documentos-nicaragua-2026">apostillar documentos en Nicaragua</a>).</p>
+      <p>Nicaragua es miembro de la Convención desde 2013 y puede consultarse en el <a href="https://www.hcch.net" target="_blank" rel="noopener noreferrer">directorio de autoridades competentes de la HCCH</a>. Si el documento es un acta de nacimiento, matrimonio o defunción de un estado de EE.UU., un diploma, un poder notarial o cualquier documento público estadounidense, y lo necesita ante una institución nicaragüense, deberá apostillarse en EE.UU. Si el documento es nicaragüense y lo necesita ante una institución estadounidense, se apostilla en Nicaragua (ver nuestra guía de <a href="/guia/apostillar-documentos-nicaragua-2026">apostillar documentos en Nicaragua</a>).</p>
       <h2>Documentos federales vs documentos estatales: dónde apostillar cada uno</h2>
       <p>En Estados Unidos la autoridad que apostilla depende del tipo de documento:</p>
       <ul>
-        <li><strong>Documentos federales</strong> (expedientes del FBI, documentos emitidos por agencias federales, algunas certificaciones): se tramitan ante la Oficina de Autenticaciones del Departamento de Estado de EE.UU.</li>
+        <li><strong>Documentos federales</strong> (expedientes del FBI, documentos emitidos por agencias federales, algunas certificaciones): se tramitan ante la <a href="https://www.state.gov/authentication-office-authentications/" target="_blank" rel="noopener noreferrer">Oficina de Autenticaciones del Departamento de Estado de EE.UU.</a></li>
         <li><strong>Documentos estatales y municipales</strong> (actas de nacimiento, matrimonio, defunción, documentos notariales, diplomas de universidades estatales): se apostillan ante la Oficina del Secretario de Estado (Secretary of State) del estado que emitió el documento.</li>
       </ul>
       <p>Algunos estados aceptan el trámite en línea y otros solo presencial o por correo. Verifique el procedimiento específico del estado emisor en su sitio oficial del Secretary of State.</p>
@@ -856,7 +856,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
     publishedDate: '2026-11-28',
     updatedDate: '2026-11-28',
     content: `
-      <p>Nicaragua redujo su red consular en Estados Unidos: hoy solo quedan tres oficinas atendiendo al público — la Embajada en Washington D.C., el Consulado General de Miami y el Consulado General de Nueva York. Esta guía explica qué trámites consulares puede realizar un nicaragüense en EE.UU., dónde y cómo iniciarlos. La información está verificada con fuentes oficiales y de prensa especializada en noviembre de 2026; los requisitos pueden cambiar, confirme siempre con el consulado antes de desplazarse.</p>
+      <p>Nicaragua redujo su red consular en Estados Unidos: hoy solo quedan tres oficinas atendiendo al público — la Embajada en Washington D.C., el Consulado General de Miami y el Consulado General de Nueva York (directorio oficial en <a href="https://www.minrex.gob.ni" target="_blank" rel="noopener noreferrer">minrex.gob.ni</a>). Esta guía explica qué trámites consulares puede realizar un nicaragüense en EE.UU., dónde y cómo iniciarlos. La información está verificada con fuentes oficiales y de prensa especializada en noviembre de 2026; los requisitos pueden cambiar, confirme siempre con el consulado antes de desplazarse.</p>
       <h2>Las tres oficinas consulares nicaragüenses en EE.UU.</h2>
       <ul>
         <li><strong>Embajada de Nicaragua – Sección Consular, Washington D.C.:</strong> 1627 New Hampshire Ave NW, Washington, DC 20009. Teléfono: +1 (202) 939-6531 / +1 (202) 939-6570. Atiende a la comunidad de todo el país, con especial énfasis en la región del Atlántico Medio (DC, Maryland, Virginia).</li>
@@ -994,9 +994,9 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       <p>España es una de las principales destinos de la diáspora nicaragüense en Europa. Esta guía ordena los trámites que un nicaragüense debe realizar al llegar y en los años siguientes: empadronamiento, NIE, autorización de residencia y, en su caso, nacionalidad española. La información está verificada con fuentes oficiales en noviembre de 2026; las políticas migratorias españolas cambian con frecuencia, confirme siempre los requisitos vigentes.</p>
       <h2>Primeros pasos al llegar a España</h2>
       <h3>Empadronamiento</h3>
-      <p>El empadronamiento es el registro de residencia ante el ayuntamiento de su ciudad. Es el primer paso obligatorio: sin él no puede obtener el NIE ni acceder a la mayoría de servicios públicos. Se realiza en el ayuntamiento correspondiente presentando el pasaporte y el contrato de alquiler o autorización del propietario del inmueble. El empadronamiento acredita su residencia a efectos administrativos.</p>
+      <p>El empadronamiento es el registro de residencia ante el ayuntamiento de su ciudad. Es el primer paso recomendado: el volante de empadronamiento se exige en la mayoría de trámites posteriores (NIE, TIE, ayudas, sanidad). Se realiza en el ayuntamiento correspondiente presentando el pasaporte y el contrato de alquiler, escritura de propiedad o autorización firmada del titular del inmueble. Es gratuito. Ojo: el empadronamiento no es prueba de residencia legal — puede estar empadronado sin permiso de residencia. Los extranjeros extracomunitarios sin autorización de residencia permanente deben renovar el empadronamiento cada dos años; si no lo hacen, el ayuntamiento puede darles de baja del padrón.</p>
       <h3>NIE (Número de Identidad de Extranjero)</h3>
-      <p>El NIE es el número que identifica a los extranjeros en España y es necesario para casi todo: abrir cuenta bancaria, trabajar, alquilar vivienda, acceder a la sanidad pública y realizar trámites. Se solicita ante la Oficina de Extranjería (EXTRANJERÍA) de la Policía Nacional, normalmente con cita previa, presentando el pasaporte y justificante de empadronamiento o motivo de la solicitud. Los trámites de NIE pueden gestionarse también a través de representantes acreditados en algunos casos.</p>
+      <p>El NIE es el número que identifica a los extranjeros en España y es necesario para casi todo: abrir cuenta bancaria, trabajar, alquilar vivienda, acceder a la sanidad pública y realizar trámites. Se solicita ante la Dirección General de la Policía, a través de las Oficinas de Extranjería o Comisarías, con el formulario EX-15 y el justificante de pago de la tasa (modelo 790, código 012). Si usted no se encuentra en España en el momento de la solicitud, la asignación del NIE puede solicitarse a través de las Oficiones Consulares de España en el exterior. El procedimiento debe resolverse en un plazo máximo de cinco días desde la entrada de la solicitud; la información oficial está en la <a href="https://sede.policia.gob.es/portalCiudadano/_es/tramites_extranjeria_tramite_asignacion_nie" target="_blank" rel="noopener noreferrer">Sede Electrónica de la Policía Nacional</a>.</p>
       <h2>Autorización de residencia y trabajo</h2>
       <p>Para residir legalmente en España por más de 90 días (turismo) se necesita una autorización de residencia. Las vías principales para nicaragüenses incluyen:</p>
       <ul>
@@ -1008,14 +1008,15 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       <p>Cada vía tiene requisitos específicos de documentación, plazos y tasas. La Oficina de Extranjería publica los requisitos vigentes en <a href="https://www.interior.gob.es" target="_blank" rel="noopener noreferrer">interior.gob.es</a>.</p>
       <h2>Nacionalidad española por residencia</h2>
       <p>La nacionalidad española puede solicitarse tras un período de residencia legal y continuada en España. Para nacionales de países iberoamericanos — categoría que incluye a Nicaragua — el plazo general de residencia exigido es de <strong>2 años</strong> (frente a los 10 años del régimen general), siempre que se cumplan los demás requisitos.</p>
-      <p>El proceso incluye:</p>
+      <p>El proceso incluye (requisitos según el <a href="https://www.mjusticia.gob.es/ciudadania/tramites/solicitud-nacionalidad-residencia-presencial" target="_blank" rel="noopener noreferrer">Ministerio de Justicia</a>):</p>
       <ol>
-        <li>Residencia legal y continuada durante el plazo exigido.</li>
-        <li>Buena conducta cívica (certificado de antecedentes penales de España y del país de origen).</li>
-        <li>Exámenes de conocimiento: DELE (nivel A2 o superior para hispanohablantes puede eximirse en algunos casos) y CCSE (conocimientos constitucionales y socioculturales) ante el Instituto Cervantes.</li>
-        <li>Suficiencia económica y solicitud ante el Ministerio de Justicia.</li>
+        <li>Residencia legal, continuada e inmediatamente anterior a la solicitud durante el plazo exigido.</li>
+        <li>Buena conducta cívica: certificado de antecedentes penales del país de origen, <strong>traducido y legalizado</strong>, y los informes de las autoridades españolas competentes.</li>
+        <li>Certificado de nacimiento del interesado, traducido y legalizado.</li>
+        <li>Pruebas del Instituto Cervantes: CCSE (conocimientos constitucionales y socioculturales) y DELE (conocimiento del español). Los nacionales de países donde el español es lengua oficial pueden estar exentos del DELE — verifique su caso en el Instituto Cervantes.</li>
+        <li>Solicitud ante el Ministerio de Justicia con el modelo normalizado y la documentación exigida.</li>
       </ol>
-      <p>El plazo de resolución puede extenderse varios meses o más. Consulte la información oficial en el Ministerio de Justicia y el Instituto Cervantes.</p>
+      <p>El plazo de resolución puede extenderse varios meses o más. Consulte la información oficial en <a href="https://www.mjusticia.gob.es" target="_blank" rel="noopener noreferrer">mjusticia.gob.es</a> y el <a href="https://examenes.cervantes.es" target="_blank" rel="noopener noreferrer">Instituto Cervantes</a>.</p>
       <h2>Trámites nicaragüenses desde España</h2>
       <p>Como nicaragüense residente en España, también puede necesitar realizar trámites ante el Estado nicaragüense:</p>
       <ul>
@@ -1076,7 +1077,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       <p>Si el consulado no ofrece el servicio o no hay consulado cerca, puede otorgar el poder ante un notario público del país donde reside. Para que sea válido en Nicaragua, el documento debe:</p>
       <ol>
         <li>Ser otorgado ante un notario competente del país de residencia.</li>
-        <li>Ser apostillado conforme a la Convención de La Haya (si ese país es miembro) o legalizado consularmente.</li>
+        <li>Sea apostillado conforme a la <a href="https://www.hcch.net" target="_blank" rel="noopener noreferrer">Convención de La Haya</a> (si ese país es miembro) o legalizado consularmente.</li>
         <li>Si Nicaragua lo exige, ser traducido al español por traductor oficial o jurado.</li>
       </ol>
       <p>La apostilla se obtiene ante la autoridad competente del país emisor (por ejemplo, el Secretary of State en EE.UU. o el Ministerio de Justicia en España). Consulte nuestra guía de <a href="/guia/apostillar-documentos-eeuu-para-nicaragua">apostillar documentos en EE.UU.</a>.</p>
@@ -1217,22 +1218,23 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       <h2>El papel del empleador: el proceso empieza con él</h2>
       <p>El trabajador no puede solicitar la H-2B por iniciativa propia. El proceso lo inicia el empleador estadounidense:</p>
       <ol>
-        <li><strong>Certificación laboral del DOL:</strong> el empleador solicita al Departamento de Trabajo (DOL) una certificación que demuestre que no hay trabajadores estadounidenses disponibles y que el empleo no afectará las condiciones laborales locales.</li>
-        <li><strong>Petición ante USCIS:</strong> con la certificación aprobada, el empleador presenta el formulario I-129 ante el Servicio de Ciudadanía e Inmigración (USCIS).</li>
+        <li><strong>Certificación laboral del DOL:</strong> el empleador solicita al <a href="https://www.dol.gov/agencies/whd/foreign-labor-programs/h-2b" target="_blank" rel="noopener noreferrer">Departamento de Trabajo (DOL)</a> una certificación que demuestre que no hay trabajadores estadounidenses disponibles y que el empleo no afectará las condiciones laborales locales.</li>
+        <li><strong>Petición ante USCIS:</strong> con la certificación aprobada, el empleador presenta el formulario I-129 ante el <a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2b-temporary-non-agricultural-workers" target="_blank" rel="noopener noreferrer">Servicio de Ciudadanía e Inmigración (USCIS)</a>.</li>
         <li><strong>Notificación al trabajador:</strong> USCIS aprueba la petición y notifica al trabajador, quien debe solicitar la visa en el consulado de su país.</li>
       </ol>
       <h2>El papel del trabajador nicaragüense</h2>
       <p>Una vez que el empleador tiene la petición aprobada, el trabajador debe:</p>
       <ol>
-        <li>Completar el formulario DS-160 (solicitud de visa no inmigrante) en línea.</li>
-        <li>Pagar la tarifa de visa no inmigrante.</li>
+        <li>Completar el formulario DS-160 (solicitud de visa no inmigrante) en <a href="https://travel.state.gov" target="_blank" rel="noopener noreferrer">travel.state.gov</a>.</li>
+        <li>Pagar la tarifa de visa no inmigrante (monto vigente en travel.state.gov).</li>
         <li>Agendar una entrevista consular en la Embajada de EE.UU. en Managua (o el consulado correspondiente).</li>
         <li>Asistir a la entrevista con la documentación requerida: pasaporte vigente, carta de oferta del empleador, certificación laboral y demás documentos que indique la embajada.</li>
         <li>Si la visa es aprobada, recibir el visto en el pasaporte y poder viajar a EE.UU. para iniciar el empleo.</li>
       </ol>
-      <h2>Cupos y elegibilidad</h2>
-      <p>La H-2B tiene un cupo anual estatutario (la cifra base es de 66,000 visas, con posibles exenciones adicionales para trabajadores que regresan). El DHS publica anualmente la lista de países cuyos nacionales son elegibles para participar en el programa; Nicaragua ha estado incluida de forma sostenida. La lista se renueva cada año fiscal y puede consultarse en el Federal Register y en uscis.gov.</p>
-      <p><strong>Nota importante:</strong> a partir de enero de 2025, las regulaciones del DHS ya no exigen estrictamente que USCIS considere la lista de países elegibles para cada caso; USCIS puede aprobar peticiones de países no listados caso por caso si lo considera del interés de EE.UU. Sin embargo, la inclusión en la lista sigue siendo el camino estándar y más predecible.</p>
+      <h2>Cupos y elegibilidad: la regla cambió en enero de 2025</h2>
+      <p>La H-2B tiene un cupo anual estatutario (la cifra base es de 66,000 visas, con exenciones adicionales para trabajadores que regresan). <strong>Hasta el 16 de enero de 2025</strong>, USCIS solo podía aprobar peticiones para nacionales de países en una lista anual de "países elegibles" publicada por el DHS en el Federal Register — lista en la que Nicaragua aparecía de forma sostenida.</p>
+      <p><strong>Desde el 17 de enero de 2025</strong> (regla final del DHS, 89 FR 103202, effective January 17, 2025), esa lista fue <strong>eliminada</strong>: USCIS puede aprobar peticiones H-2A y H-2B para nacionales de cualquier país. En la práctica, los empleadores ya no están limitados a la lista anual, aunque el DHS conserva la facultad de restringir países en casos de fraude o abuso. La elegibilidad real del trabajador nicaragüense se confirma cuando USCIS aprueba la petición I-129 del empleador — no por pertenencia a una lista.</p>
+      <p>Verifique siempre la regla vigente en <a href="https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-2b-temporary-non-agricultural-workers" target="_blank" rel="noopener noreferrer">uscis.gov</a> y el <a href="https://www.federalregister.gov/documents/2024/12/18/2024-29353/modernizing-h-2-program-requirements-oversight-and-worker-protections" target="_blank" rel="noopener noreferrer">Federal Register</a>.</p>
       <h2>Costos: quién paga qué</h2>
       <p>Los costos del proceso se reparten entre el empleador y el trabajador:</p>
       <ul>
@@ -1254,7 +1256,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       <p>Esta guía es informativa y no constituye asesoría legal ni migratoria. Las reglas del programa H-2B, los cupos, la elegibilidad de países y los requisitos consulares cambian con frecuencia y dependen del año fiscal. Antes de aceptar una oferta de empleo o iniciar un trámite, consulte directamente con el empleador, la Embajada de EE.UU. en Managua, uscis.gov, dol.gov y travel.state.gov.</p>
       <h2>Preguntas frecuentes</h2>
       <h3>¿Nicaragua está en la lista de países elegibles para la H-2B?</h3>
-      <p>Sí. Nicaragua ha sido incluida consistentemente en la lista anual de países elegibles del DHS para el programa H-2B. Verifique la designación vigente del año fiscal actual en el Federal Register.</p>
+      <p>La lista anual de países elegibles fue eliminada por el DHS con efecto el 17 de enero de 2025 (89 FR 103202): USCIS puede aprobar peticiones para nacionales de cualquier país. Nicaragua estaba incluida de forma sostenida en la lista anterior, y los trabajadores nicaragüenses siguen siendo elegibles. La confirmación real es la aprobación de la petición del empleador.</p>
       <h3>¿Puedo solicitar la H-2B por mi cuenta?</h3>
       <p>No. El proceso lo inicia el empleador estadounidense ante el DOL y USCIS. El trabajador actúa cuando el empleador ya tiene la petición aprobada.</p>
       <h3>¿Cuánto cuesta la visa H-2B?</h3>
@@ -1267,7 +1269,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       <p>USCIS (uscis.gov — programa H-2B); Departamento de Trabajo de EE.UU. (dol.gov — certificación laboral); Departamento de Seguridad Nacional (dhs.gov — lista de países elegibles, Federal Register); Departamento de Estado (travel.state.gov — proceso consular y tarifas); Embajada de EE.UU. en Managua (requisitos de visa). Verificado en noviembre de 2026.</p>
     `,
     faqs: [
-      { question: '¿Nicaragua está en la lista de países elegibles para la H-2B?', answer: 'Sí. Nicaragua ha sido incluida consistentemente en la lista anual de países elegibles del DHS para el programa H-2B. Verifique la designación vigente del año fiscal actual en el Federal Register.' },
+      { question: '¿Nicaragua está en la lista de países elegibles para la H-2B?', answer: 'La lista anual fue eliminada por el DHS con efecto el 17 de enero de 2025: USCIS puede aprobar peticiones para nacionales de cualquier país. Nicaragua estaba incluida de forma sostenida antes; los trabajadores nicaragüenses siguen siendo elegibles y la confirmación real es la aprobación de la petición del empleador.' },
       { question: '¿Puedo solicitar la H-2B por mi cuenta?', answer: 'No. El proceso lo inicia el empleador estadounidense ante el DOL y USCIS. El trabajador actúa cuando el empleador ya tiene la petición aprobada.' },
       { question: '¿Cuánto cuesta la visa H-2B?', answer: 'La tarifa consular de visa no immigrant es estándar para todas las visas de esa categoría; verifique el monto vigente en travel.state.gov. Los demás costos del proceso los asume generalmente el empleador.' },
       { question: '¿Qué trabajos cubre la H-2B?', answer: 'Empleos temporales o estacionales no agrícolas: construcción, turismo, hoteles, restaurantes, jardinería, eventos, etc. No cubre agricultura ni trabajo permanente.' },
