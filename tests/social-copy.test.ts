@@ -60,7 +60,7 @@ describe('editorial-angle', () => {
 describe('UTM canónico', () => {
   it('cada canal lleva su source + medium=social', () => {
     for (const c of ['telegram', 'facebook', 'whatsapp'] as const) {
-      expect(buildArticleUrl('abc', c)).toBe(`https://nicaraguainformate.com/noticias/abc?utm_source=${c}&utm_medium=social`);
+      expect(buildArticleUrl('abc', c)).toBe(`https://nicaraguainformate.com/noticias/abc?utm_source=${c}&utm_medium=social&utm_campaign=noticias-distribucion&utm_content=abc`);
     }
   });
 });
