@@ -63,6 +63,8 @@ export function buildJourneyEvent(input: {
   articleSlug?: string;
   referrer?: string;
   utmSource?: string;
+  utmCampaign?: string;
+  utmContent?: string;
   userAgent?: string;
   country?: string;
   durationMs?: number;
@@ -76,6 +78,9 @@ export function buildJourneyEvent(input: {
     articleSlug: input.articleSlug,
     referrer: sanitizeReferrer(input.referrer),
     source: classifySource(input.referrer, input.utmSource, input.userAgent),
+    utmSource: input.utmSource?.slice(0, 100),
+    utmCampaign: input.utmCampaign?.slice(0, 100),
+    utmContent: input.utmContent?.slice(0, 150),
     device: inferDevice(input.userAgent),
     browser: inferBrowser(input.userAgent),
     country: input.country === 'unknown' ? undefined : input.country,

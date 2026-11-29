@@ -79,6 +79,8 @@ export default function JourneyTracker() {
         path: pathname,
         referrer: typeof document !== 'undefined' ? document.referrer : undefined,
         utmSource: searchParams?.get('utm_source') || undefined,
+        utmCampaign: searchParams?.get('utm_campaign') || undefined,
+        utmContent: searchParams?.get('utm_content') || undefined,
       });
       sessionStorage.setItem(SESSION_STORAGE_KEY + '_started', '1');
     }
@@ -100,6 +102,8 @@ export default function JourneyTracker() {
       articleSlug,
       referrer: typeof document !== 'undefined' ? document.referrer : undefined,
       utmSource: searchParams?.get('utm_source') || undefined,
+      utmCampaign: searchParams?.get('utm_campaign') || undefined,
+      utmContent: searchParams?.get('utm_content') || undefined,
       metadata: Object.keys(metadata).length > 0 ? metadata : undefined,
     });
   }, [pathname, searchParams]);

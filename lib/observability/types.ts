@@ -42,6 +42,12 @@ export interface JourneyEvent {
   referrer?: string;
   /** Classified traffic source */
   source: TrafficSource;
+  /** Raw utm_source (red social/canal exacto) — `source` solo dice 'social' */
+  utmSource?: string;
+  /** Raw utm_campaign */
+  utmCampaign?: string;
+  /** Raw utm_content (slug/artículo concreto) */
+  utmContent?: string;
   /** Device category */
   device: DeviceCategory;
   /** User agent category (only browser family, no full string) */
