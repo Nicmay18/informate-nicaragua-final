@@ -24,7 +24,9 @@ const SHARE_CONFIG = [
       const utmUrl = new URL(url);
       utmUrl.searchParams.set('utm_source', 'facebook');
       utmUrl.searchParams.set('utm_medium', 'social');
-      utmUrl.searchParams.set('utm_campaign', 'share');
+      utmUrl.searchParams.set('utm_campaign', 'share-lectores');
+      const slug = utmUrl.pathname.split('/').filter(Boolean).pop() || '';
+      if (slug) utmUrl.searchParams.set('utm_content', slug.slice(0, 80));
       return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(utmUrl.toString())}`;
     },
   },
@@ -41,7 +43,9 @@ const SHARE_CONFIG = [
       const utmUrl = new URL(url);
       utmUrl.searchParams.set('utm_source', 'whatsapp');
       utmUrl.searchParams.set('utm_medium', 'social');
-      utmUrl.searchParams.set('utm_campaign', 'share');
+      utmUrl.searchParams.set('utm_campaign', 'share-lectores');
+      const slug = utmUrl.pathname.split('/').filter(Boolean).pop() || '';
+      if (slug) utmUrl.searchParams.set('utm_content', slug.slice(0, 80));
       return `https://wa.me/?text=${encodeURIComponent(title + ' \u2014 ' + utmUrl.toString())}`;
     },
   },
@@ -58,7 +62,9 @@ const SHARE_CONFIG = [
       const utmUrl = new URL(url);
       utmUrl.searchParams.set('utm_source', 'telegram');
       utmUrl.searchParams.set('utm_medium', 'social');
-      utmUrl.searchParams.set('utm_campaign', 'share');
+      utmUrl.searchParams.set('utm_campaign', 'share-lectores');
+      const slug = utmUrl.pathname.split('/').filter(Boolean).pop() || '';
+      if (slug) utmUrl.searchParams.set('utm_content', slug.slice(0, 80));
       return `https://t.me/share/url?url=${encodeURIComponent(utmUrl.toString())}&text=${encodeURIComponent(title)}`;
     },
   },
@@ -75,7 +81,9 @@ const SHARE_CONFIG = [
       const utmUrl = new URL(url);
       utmUrl.searchParams.set('utm_source', 'twitter');
       utmUrl.searchParams.set('utm_medium', 'social');
-      utmUrl.searchParams.set('utm_campaign', 'share');
+      utmUrl.searchParams.set('utm_campaign', 'share-lectores');
+      const slug = utmUrl.pathname.split('/').filter(Boolean).pop() || '';
+      if (slug) utmUrl.searchParams.set('utm_content', slug.slice(0, 80));
       return `https://twitter.com/intent/tweet?url=${encodeURIComponent(utmUrl.toString())}&text=${encodeURIComponent(title)}`;
     },
   },

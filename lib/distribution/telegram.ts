@@ -520,7 +520,7 @@ export async function sendTelegramArticle(
     return { ...base, ok: false, error: 'Faltan credenciales Telegram', errorCode: 'NO_CREDENTIALS' };
   }
 
-  const url = `https://nicaraguainformate.com/noticias/${encodeURIComponent(input.slug)}?utm_source=telegram&utm_medium=social`;
+  const url = `https://nicaraguainformate.com/noticias/${encodeURIComponent(input.slug)}?utm_source=telegram&utm_medium=social&utm_campaign=noticias-distribucion&utm_content=${encodeURIComponent(input.slug.slice(0, 80))}`;
   const caption = buildTelegramCaption(input, url);
   const imagen = input.imagenRedes || input.imagen;
   const imagenValida = imagen && !imagen.startsWith('data:') && imagen.startsWith('http') ? imagen : undefined;

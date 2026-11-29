@@ -31,7 +31,8 @@ export async function POST(request: NextRequest) {
     if (!slug) {
       return NextResponse.json({ success: false, error: 'Falta slug o id de la noticia' }, { status: 400, headers });
     }
-    const url = `https://nicaraguainformate.com/noticias/${encodeURIComponent(slug)}?utm_source=facebook&utm_medium=social&utm_campaign=distribucion_manual`;
+    const content = slug.length > 80 ? slug.slice(0, 80) : slug;
+    const url = `https://nicaraguainformate.com/noticias/${encodeURIComponent(slug)}?utm_source=facebook&utm_medium=social&utm_campaign=fb-distribucion&utm_content=${encodeURIComponent(content)}`;
 
     const mensaje = `${noticia.titulo}\n\n${noticia.resumen || (noticia.contenido || '').substring(0, 500)}\n\n👉 Lee la nota completa: ${url}\n\n#${(noticia.categoria || 'Noticias').replace(/\s+/g, '')} #Nicaragua #InformateAlInstante`;
     const tieneUrl = noticia.imagen && !noticia.imagen.startsWith('data:');
