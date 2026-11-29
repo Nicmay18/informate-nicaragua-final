@@ -166,13 +166,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="preconnect" href="https://images.weserv.nl" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="anonymous" />
-        {/* Google Analytics 4 — gtag.js. El Measurement ID se resuelve de
-            NEXT_PUBLIC_GA_ID; el fallback preserva la propiedad actual de
-            producción. En entornos no productivos definir NEXT_PUBLIC_GA_ID
-            con el ID de la propiedad de staging (o dejar Vercel sin valor
-            solo donde no deba medirse: basta omitir el script con un ID
-            vacío en el env de ese entorno). Si el valor no es un ID GA4
-            válido (G-XXXXXXXXXX) no se carga GA. */}
+        {/* Google Analytics 4 — defer para no bloquear LCP; gtag.js carga sin bloquear render */}
         {GA_ID && (
           <>
             <Script

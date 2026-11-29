@@ -187,17 +187,40 @@ export default async function NewsPage({ params }: { params: Promise<{ slug: str
     related = [];
   }
 
+  // Enlace inteligente a guías evergreen: si la noticia menciona trámites/diáspora, enlazar a la guía correspondiente
+  // Esto aumenta PV/sesión y lleva tráfico de noticias hacia superficies de mayor RPM (EE.UU./España)
+  const textToMatch = `${noticia.titulo} ${noticia.resumen}`.toLowerCase();
+  const evergreenLinks: RelatedLink[] = [];
+  const guideKeywords: { kw: string; slug: string; title: string }[] = [
+    { kw: 'apostill|apostilla|notarial|legalizar', slug: 'apostillar-documentos-nicaragua-2026', title: 'Cómo apostillar documentos en Nicaragua (2026)' },
+    { kw: 'apostillar.*estados unidos|apostilla.*eeuu|notarial.*eeuu', slug: 'apostillar-documentos-eeuu-para-nicaragua', title: 'Apostillar documentos en EE.UU. para Nicaragua' },
+    { kw: 'consul|consulado|cancillería|pasaporte.*consul|registro civil', slug: 'tramites-consulares-nicaragua-en-estados-unidos', title: 'Trámites consulares de Nicaragua en EE.UU.' },
+    { kw: 'antecedente|record policial|conducta|penal|ficha', slug: 'certificado-antecedente-penal-nicaragua-desde-el-extranjero', title: 'Antecedente penal desde el extranjero' },
+    { kw: 'nie|empadronamiento|residencia|nacionalidad|españa', slug: 'nicaraguenses-en-espana-tramites-nie-nacionalidad', title: 'Trámites para nicaragüenses en España' },
+    { kw: 'poder.*notarial|poder consular|notario.*extranjero', slug: 'poder-notarial-desde-el-extranjero-para-tramites-en-nicaragua', title: 'Poder notarial desde el extranjero' },
+    { kw: 'pasaporte.*consul|pasaporte.*exterior|renovar.*pasaporte', slug: 'pasaporte-nicaragua-desde-el-extranjero', title: 'Pasaporte nicaragüense en el extranjero' },
+    { kw: 'h-2b|visa.*trabajo|trabajador.*eeuu|trabajo.*temporal', slug: 'visa-h2b-trabajadores-nicaraguenes-estados-unidos', title: 'Visa H-2B para nicaragüenses en EE.UU.' },
+    { kw: 'tramite.*migratorio|migrante|extranjero|costa rica|eeuu|espana', slug: 'tramites-migratorios-nicaraguenses-costa-rica-eeuu-espana-2026', title: 'Trámites migratorios de nicaragüenses' },
+    { kw: 'anular.*recurso|recurso.*policial|limpiar.*record|borrar.*antecedente', slug: 'anular-recurso-policial-nicaragua-2026', title: 'Cómo anular el récord policial' },
+  ];
+  for (const { kw, slug, title } of guideKeywords) {
+    const regex = new RegExp(kw, 'i');
+    if (regex.test(textToMatch)) {
+      evergreenLinks.push({ url: `/guia/${slug}`, anchor: title, type: 'evergreen' });
+    }
+  }
+
   // Si la noticia tiene related_links en Firestore, usarlos; si no, derivar de related (ya cargado)
   // Evita una consulta adicional getNews(50) + generateInternalLinks en cada render.
-  let internalLinks: RelatedLink[] = [];
+  let internalLinks: RelatedLink[] = [...evergreenLinks];
   if (noticia.related_links && noticia.related_links.length > 0) {
-    internalLinks = noticia.related_links;
+    internalLinks = internalLinks.concat(noticia.related_links);
   } else if (related.length > 0) {
-    internalLinks = related.slice(0, 5).map((r) => ({
+    internalLinks = internalLinks.concat(related.slice(0, 5).map((r) => ({
       url: `/noticias/${r.slug}`,
       anchor: r.titulo,
       type: 'related',
-    }));
+    })));
   }
 
   // Pasar internalLinks al ArticlePage via related_links del noticia
