@@ -85,6 +85,8 @@ export async function POST(request: NextRequest) {
       ? body.referrer
       : request.headers.get('referer') || undefined;
     const utmSource = typeof body.utmSource === 'string' ? body.utmSource.slice(0, 50) : undefined;
+    const utmCampaign = typeof body.utmCampaign === 'string' ? body.utmCampaign.slice(0, 100) : undefined;
+    const utmContent = typeof body.utmContent === 'string' ? body.utmContent.slice(0, 150) : undefined;
     const userAgent = request.headers.get('user-agent') || undefined;
     const country = request.headers.get('x-vercel-ip-country') || undefined;
     const durationMs = typeof body.durationMs === 'number' && body.durationMs >= 0 ? body.durationMs : undefined;
@@ -97,6 +99,8 @@ export async function POST(request: NextRequest) {
       articleSlug,
       referrer,
       utmSource,
+      utmCampaign,
+      utmContent,
       userAgent,
       country,
       durationMs,
