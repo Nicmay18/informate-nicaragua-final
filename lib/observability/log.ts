@@ -89,11 +89,15 @@ export async function persistEvent(store: ObservabilityStore, event: JourneyEven
   try {
     const now = new Date();
     const expiresAt = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString(); // 30 days TTL
-    const { id } = await store.collection('nios_telemetry').add({
-      ...event,
-      _writtenAt: now.toISOString(),
-      expiresAt,
-    });
+    // Firestore rechaza campos undefined; los eventos Journey tienen varios
+    // opcionales (country, durationMs, metadata, utmSource...). Sin este
+    // filtro TODO evento de journey fallaba silenciosamente en producción.
+    const raw: Record<string, unknown> = { ...event, _writtenAt: now.toISOString(), expiresAt };
+    const data: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(raw)) {
+      if (v !== undefined) data[k] = v;
+    }
+    const { id } = await store.collection('nios_telemetry').add(data);
     return { id: typeof id === 'string' ? id : undefined };
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unknown';
