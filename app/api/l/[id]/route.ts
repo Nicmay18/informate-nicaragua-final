@@ -116,9 +116,12 @@ export async function GET(
       }
     }
 
-    // 5. Redirigir a la noticia con UTM — la navegación nunca se bloquea
+    // 5. Redirigir a la noticia con UTM — la navegación nunca se bloquea.
+    //    utm_content = slug de la noticia para identificar qué pieza convierte.
+    const targetSlug = targetUrl.split('/noticias/')[1]?.split('?')[0] || '';
+    const utmContent = targetSlug ? `&utm_content=${encodeURIComponent(targetSlug.slice(0, 80))}` : '';
     const separator = targetUrl.includes('?') ? '&' : '?';
-    const redirectUrl = `${targetUrl}${separator}utm_source=${encodeURIComponent(source)}&utm_medium=social`;
+    const redirectUrl = `${targetUrl}${separator}utm_source=${encodeURIComponent(source)}&utm_medium=social${utmContent}`;
 
     const res = NextResponse.redirect(redirectUrl, { status: 302 });
     if (countable) {

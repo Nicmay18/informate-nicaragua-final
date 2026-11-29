@@ -24,9 +24,12 @@ export interface SocialArticle extends AngleInput {
   vistas?: number;
 }
 
-/** URL canónica con trazabilidad por canal. */
-export function buildArticleUrl(slug: string, canal: 'telegram' | 'facebook' | 'whatsapp' | 'push' | 'twitter' | 'newsletter'): string {
-  return `${SITE}/noticias/${encodeURIComponent(slug)}?utm_source=${canal}&utm_medium=social`;
+/** URL canónica con trazabilidad por canal.
+ *  utm_campaign identifica la campaña de distribución; utm_content el artículo
+ *  (slug truncado) para medir qué pieza concreta convierte. */
+export function buildArticleUrl(slug: string, canal: 'telegram' | 'facebook' | 'whatsapp' | 'push' | 'twitter' | 'newsletter', campaign = 'noticias-distribucion'): string {
+  const content = slug.length > 80 ? slug.slice(0, 80) : slug;
+  return `${SITE}/noticias/${encodeURIComponent(slug)}?utm_source=${canal}&utm_medium=social&utm_campaign=${campaign}&utm_content=${encodeURIComponent(content)}`;
 }
 
 // ── CTAs con variación determinista (por slug, no aleatorio) ──

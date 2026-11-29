@@ -204,7 +204,7 @@ export async function enviarPush(noticia: Noticia): Promise<ChannelResult> {
       return { ok: false, skipped: true, error: 'Push: ONESIGNAL_APP_ID o ONESIGNAL_REST_API_KEY no configuradas' };
     }
 
-    const url = `https://nicaraguainformate.com/noticias/${noticia.slug}?utm_source=push&utm_medium=social`;
+    const url = `https://nicaraguainformate.com/noticias/${noticia.slug}?utm_source=push&utm_medium=social&utm_campaign=noticias-distribucion&utm_content=${encodeURIComponent(noticia.slug.slice(0, 80))}`;
 
     const res = await fetch('https://onesignal.com/api/v1/notifications', {
       method: 'POST',
@@ -237,7 +237,7 @@ export async function enviarTwitter(noticia: Noticia): Promise<ChannelResult> {
       return { ok: false, skipped: true, error: 'Twitter requiere TWITTER_ACCESS_TOKEN (OAuth 2.0). Configurar o desactivar este canal.' };
     }
 
-    const url = `https://nicaraguainformate.com/noticias/${noticia.slug}?utm_source=twitter&utm_medium=social`;
+    const url = `https://nicaraguainformate.com/noticias/${noticia.slug}?utm_source=twitter&utm_medium=social&utm_campaign=noticias-distribucion&utm_content=${encodeURIComponent(noticia.slug.slice(0, 80))}`;
     const emoji: Record<string, string> = {
       Sucesos: '🚨', Nacionales: '📌', Economía: '💰', Cultura: '🎭',
       Espectáculos: '🎬', Deportes: '⚽', Tecnología: '💻', Internacionales: '🌍',
