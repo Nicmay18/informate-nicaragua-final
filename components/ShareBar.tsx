@@ -20,8 +20,13 @@ const SHARE_CONFIG = [
     ),
     // Variante con contraste AA (>=4.5:1) para texto blanco — WCAG 1.4.3.
     bg: '#166fe5',
-    getUrl: (url: string, _title: string) =>
-      `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+    getUrl: (url: string, _title: string) => {
+      const utmUrl = new URL(url);
+      utmUrl.searchParams.set('utm_source', 'facebook');
+      utmUrl.searchParams.set('utm_medium', 'social');
+      utmUrl.searchParams.set('utm_campaign', 'share');
+      return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(utmUrl.toString())}`;
+    },
   },
   {
     id: 'whatsapp',
@@ -32,8 +37,13 @@ const SHARE_CONFIG = [
       </svg>
     ),
     bg: '#0f766e',
-    getUrl: (url: string, title: string) =>
-      `https://wa.me/?text=${encodeURIComponent(title + ' \u2014 ' + url)}`,
+    getUrl: (url: string, title: string) => {
+      const utmUrl = new URL(url);
+      utmUrl.searchParams.set('utm_source', 'whatsapp');
+      utmUrl.searchParams.set('utm_medium', 'social');
+      utmUrl.searchParams.set('utm_campaign', 'share');
+      return `https://wa.me/?text=${encodeURIComponent(title + ' \u2014 ' + utmUrl.toString())}`;
+    },
   },
   {
     id: 'telegram',
@@ -44,8 +54,13 @@ const SHARE_CONFIG = [
       </svg>
     ),
     bg: '#0369a1',
-    getUrl: (url: string, title: string) =>
-      `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
+    getUrl: (url: string, title: string) => {
+      const utmUrl = new URL(url);
+      utmUrl.searchParams.set('utm_source', 'telegram');
+      utmUrl.searchParams.set('utm_medium', 'social');
+      utmUrl.searchParams.set('utm_campaign', 'share');
+      return `https://t.me/share/url?url=${encodeURIComponent(utmUrl.toString())}&text=${encodeURIComponent(title)}`;
+    },
   },
   {
     id: 'twitter',
@@ -56,8 +71,13 @@ const SHARE_CONFIG = [
       </svg>
     ),
     bg: '#0f172a',
-    getUrl: (url: string, title: string) =>
-      `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
+    getUrl: (url: string, title: string) => {
+      const utmUrl = new URL(url);
+      utmUrl.searchParams.set('utm_source', 'twitter');
+      utmUrl.searchParams.set('utm_medium', 'social');
+      utmUrl.searchParams.set('utm_campaign', 'share');
+      return `https://twitter.com/intent/tweet?url=${encodeURIComponent(utmUrl.toString())}&text=${encodeURIComponent(title)}`;
+    },
   },
 ];
 
