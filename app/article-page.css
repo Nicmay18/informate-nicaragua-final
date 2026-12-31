@@ -320,3 +320,21 @@
     font-size: 1.1rem;
   }
 }
+
+/* === LETRA CAPITAL (drop cap) — primer párrafo del artículo === */
+.article-body > p:first-of-type:not(.ni-sti)::first-letter {
+  font-family: 'Merriweather', Georgia, serif;
+  font-weight: 700;
+  font-size: 3.4em;
+  line-height: 0.82;
+  float: left;
+  padding: 0.06em 0.14em 0 0;
+  color: #8c1d18;
+}
+
+@media (max-width: 640px) {
+  .article-body > p:first-of-type:not(.ni-sti)::first-letter {
+    font-size: 2.9em;
+    padding-right: 0.1em;
+  }
+}

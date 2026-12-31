@@ -15,6 +15,7 @@ import { buildNewsArticleJsonLdEnhanced } from '@/lib/seo/schema';
 import { escapeJsonLd } from '@/lib/jsonld';
 import { getCspNonce } from '@/lib/nonce';
 import { getAuspiciadorPublico } from '@/lib/ads/server';
+import { getAllEvergreen } from '@/lib/evergreen';
 
 // ============================================================================
 // ISR: la portada se regenera cada 30 minutos. Las noticias nuevas NO dependen
@@ -177,8 +178,8 @@ export default async function HomePage() {
         />
       )}
       {data
-        ? <HomePagePro data={data} sponsor={sponsor} />
-        : <HomePagePro data={{ hero: null, ultimas: [], enPortada: [], breaking: [], porCategoria: {}, masLeidas: [] }} sponsor={sponsor} />}
+        ? <HomePagePro data={data} sponsor={sponsor} guias={getAllEvergreen()} />
+        : <HomePagePro data={{ hero: null, ultimas: [], enPortada: [], breaking: [], porCategoria: {}, masLeidas: [] }} sponsor={sponsor} guias={getAllEvergreen()} />}
     </>
   );
 }

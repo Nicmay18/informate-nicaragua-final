@@ -68,7 +68,8 @@
   z-index: 1;
 }
 
-.rd-lead h1 {
+.rd-lead h1,
+.rd-lead h2 {
   font-family: var(--rd-serif);
   font-weight: 700;
   font-size: 38px;
@@ -76,7 +77,8 @@
   margin: 16px 0 12px;
   letter-spacing: -0.2px;
 }
-.rd-lead h1 a:hover {
+.rd-lead h1 a:hover,
+.rd-lead h2 a:hover {
   text-decoration: underline;
   text-decoration-color: var(--rd-accent);
   text-underline-offset: 5px;
@@ -648,5 +650,64 @@
   .rd-rail > * {
     max-width: 100%;
     min-width: 0;
+  }
+}
+
+/* === GUÍAS Y TRÁMITES (sección homepage) === */
+.rd-guias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.rd-guia-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.rd-guia-card:hover {
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.25);
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+}
+.rd-guia-card .rd-eyebrow {
+  font-size: 10.5px;
+}
+.rd-guia-card h3 {
+  font-family: var(--rd-serif);
+  font-size: 16.5px;
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 0;
+}
+.rd-guia-card h3 a {
+  color: var(--rd-ink);
+  text-decoration: none;
+}
+.rd-guia-card h3 a:hover {
+  color: var(--rd-accent);
+}
+.rd-guia-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rd-muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: clamp;
+  overflow: hidden;
+}
+
+@media (max-width: 720px) {
+  .rd-guias-grid {
+    grid-template-columns: 1fr;
+  }
+  .rd-guia-card {
+    padding: 16px 18px;
   }
 }
