@@ -321,8 +321,10 @@
   }
 }
 
-/* === LETRA CAPITAL (drop cap) — primer párrafo del artículo === */
-.article-body > p:first-of-type:not(.ni-sti)::first-letter {
+/* === LETRA CAPITAL (drop cap) — primer párrafo de artículos de noticias ===
+   Se limita a <article class="article-page"> (NewsArticle) para no aplicar
+   en páginas institucionales que reutilizan .article-body dentro de <main>. */
+article.article-page .article-body > p:first-of-type:not(.ni-sti)::first-letter {
   font-family: 'Merriweather', Georgia, serif;
   font-weight: 700;
   font-size: 3.4em;
@@ -333,7 +335,7 @@
 }
 
 @media (max-width: 640px) {
-  .article-body > p:first-of-type:not(.ni-sti)::first-letter {
+  article.article-page .article-body > p:first-of-type:not(.ni-sti)::first-letter {
     font-size: 2.9em;
     padding-right: 0.1em;
   }

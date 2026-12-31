@@ -3366,8 +3366,19 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
    DISEÑO EDITORIAL INMERSIVO — ESTILO BBC / NEW YORK TIMES
    ========================================================================== */
 
-/* Drop-cap Capitular Clásica — deshabilitado para noticias (mejor lectura en mobile) */
-/* .ni-article__body > p:first-of-type::first-letter { ... } */
+/* Drop-cap Capitular — primer párrafo de guías y artículos de utilidad (.ni-article__body) */
+.ni-article__body > p:first-of-type::first-letter {
+  font-family:'Merriweather',Georgia,serif;
+  font-weight:700;
+  font-size:3.2em;
+  line-height:0.82;
+  float:left;
+  padding:0.06em 0.14em 0 0;
+  color:var(--ni-gold);
+}
+@media (max-width:640px){
+  .ni-article__body > p:first-of-type::first-letter{font-size:2.8em;padding-right:0.1em}
+}
 
 
 /* ================================================================
