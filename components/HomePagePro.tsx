@@ -13,17 +13,19 @@ import SidebarRedesign from '@/components/pro/SidebarRedesign';
 import SponsorBanner from '@/components/SponsorBanner';
 import type { AuspiciadorPublico } from '@/lib/ads/auspiciadores';
 import type { HomePageData } from '@/lib/db/homepage';
+import type { EvergreenArticle } from '@/lib/evergreen';
 
 interface HomePageProProps {
   data: HomePageData;
   sponsor?: AuspiciadorPublico | null;
+  guias?: EvergreenArticle[];
 }
 
 function sortByDate(noticias: Noticia[]): Noticia[] {
   return [...noticias].sort((a, b) => new Date(b.fecha).getTime() - new Date(a.fecha).getTime());
 }
 
-export default function HomePagePro({ data, sponsor }: HomePageProProps) {
+export default function HomePagePro({ data, sponsor, guias = [] }: HomePageProProps) {
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     if (!nodes.length) return;
@@ -56,10 +58,11 @@ export default function HomePagePro({ data, sponsor }: HomePageProProps) {
   if (visibleCount === 0) {
     return (
       <div className="rd-home">
+        <h1 className="visually-hidden">Nicaragua Informate — Noticias de Nicaragua en tiempo real</h1>
         <div className="rd-home__container">
           <div className="rd-content-grid">
             <div className="rd-main-col" style={{ textAlign: 'center', padding: '60px 24px' }}>
-              <h1 style={{ fontFamily: 'var(--rd-serif)', fontSize: 26, color: 'var(--rd-ink)', marginBottom: 12 }}>No hay noticias disponibles</h1>
+              <h2 style={{ fontFamily: 'var(--rd-serif)', fontSize: 26, color: 'var(--rd-ink)', marginBottom: 12 }}>No hay noticias disponibles</h2>
               <p style={{ color: 'var(--rd-muted)', marginBottom: 24 }}>Estamos preparando nuevo contenido. Vuelve pronto.</p>
               <Link href="/noticias" style={{ color: 'var(--rd-accent)', fontWeight: 600 }}>Ver archivo de noticias →</Link>
             </div>
@@ -76,6 +79,10 @@ export default function HomePagePro({ data, sponsor }: HomePageProProps) {
 
   return (
     <div className="rd-home">
+      {/* H1 de identidad del medio: la portada es la home del sitio, no un
+          artículo. El titular principal del hero baja a h2 para mantener una
+          jerarquía semántica correcta (un solo h1 por página). */}
+      <h1 className="visually-hidden">Nicaragua Informate — Noticias de Nicaragua en tiempo real</h1>
       {/* Breaking bar */}
       {breaking.length > 0 && (
         <div className="rd-breaking" role="marquee" aria-label="Última hora">
@@ -121,9 +128,9 @@ export default function HomePagePro({ data, sponsor }: HomePageProProps) {
                 />
                 {hero.pieFoto && <span className="rd-photo-credit">{hero.pieFoto}</span>}
               </div>
-              <h1>
+              <h2>
                 <Link href={`/noticias/${hero.slug}`}>{hero.titulo}</Link>
-              </h1>
+              </h2>
               {hero.resumen && <p className="rd-dek">{extractoSeguro(hero.resumen)}</p>}
               <div className="rd-byline">
                 {hero.autor && <span>{hero.autor.split(' ').slice(0, 2).join(' ')}</span>}
@@ -171,6 +178,7 @@ export default function HomePagePro({ data, sponsor }: HomePageProProps) {
             {porCategoria.Espectáculos?.length >= 1 && <SectionGrid titulo="Espectáculos" slug="espectaculos" noticias={sortByDate(porCategoria.Espectáculos)} reverse={false} />}
             {porCategoria.Tecnología?.length >= 1 && <SectionGrid titulo="Tecnología" slug="tecnologia" noticias={sortByDate(porCategoria.Tecnología)} reverse={false} />}
             {porCategoria.Sucesos?.length >= 1 && <SectionGrid titulo="Sucesos" slug="sucesos" noticias={sortByDate(porCategoria.Sucesos)} reverse={true} />}
+            {guias.length > 0 && <SectionGuias guias={guias} />}
           </div>
 
           <aside className="rd-rail">
@@ -179,6 +187,27 @@ export default function HomePagePro({ data, sponsor }: HomePageProProps) {
         </div>
       </div>
     </div>
+  );
+}
+
+function SectionGuias({ guias }: { guias: EvergreenArticle[] }) {
+  const destacadas = guias.slice(0, 6);
+  return (
+    <section className="rd-section rd-guias" data-reveal aria-label="Guías y trámites">
+      <div className="rd-section-head">
+        <h2>Guías y trámites</h2>
+        <Link href="/guia">Ver todas →</Link>
+      </div>
+      <div className="rd-guías-grid">
+        {destacadas.map((g) => (
+          <article key={g.slug} className="rd-guía-card">
+            <span className="rd-eyebrow">{g.category}</span>
+            <h3><Link href={`/guia/${g.slug}`}>{g.title}</Link></h3>
+            {g.description && <p>{extractoSeguro(g.description)}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
