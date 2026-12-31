@@ -193,6 +193,24 @@ function buildAttrs(tag: string, attrs: Map<string, string>): string {
 }
 
 /**
+ * Repara HTML mal anidado proveniente del pipeline editorial:
+ *  - `<p><p>…</p></p>`  → un solo `<p>` (el navegador autocierra el externo
+ *    y deja un <p> vacío que anula el ::first-letter y suma margen extra).
+ *  - `<p><h2>…` / `<p><ul>…` → elimina el <p> vacío antes de un bloque.
+ *  - `<p></p>` / `<p>&nbsp;</p>` vacíos → eliminados (gap vertical).
+ * Los </p> huérfanos resultantes los ignora el parser de abajo.
+ */
+function repairMalformedParagraphs(input: string): string {
+  return input
+    // <p …><p …> → conserva solo el segundo <p> (el primero era envoltura vacía)
+    .replace(/<p\b[^>]*>\s*(?=<p\b)/gi, '')
+    // <p …> inmediatamente antes de un elemento de bloque → <p> vacío, se elimina
+    .replace(/<p\b[^>]*>\s*(?=<(?:h[1-6]|ul|ol|dl|blockquote|figure|figcaption|table|thead|tbody|tfoot|tr|td|th|nav|aside|div|section|article|header|footer|hr|pre)\b)/gi, '')
+    // párrafos vacíos (solo whitespace o &nbsp;)
+    .replace(/<p\b[^>]*>(?:\s|&nbsp;|&#160;|&#x0*[aA]0;)*<\/p>/gi, '');
+}
+
+/**
  * Sanitizador de artículos basado en whitelist.
  * Lista blanca de etiquetas editoriales y atributos.
  * Los iframes se restringen a hosts conocidos y los enlaces externos se abren en pestaña segura.
@@ -201,7 +219,7 @@ function buildAttrs(tag: string, attrs: Map<string, string>): string {
 export function sanitizeArticleHtml(dirty: string | undefined | null): string {
   if (!dirty) return '';
 
-  const input = stripAICitationMarkers(dirty);
+  const input = repairMalformedParagraphs(stripAICitationMarkers(dirty));
   const out: string[] = [];
   const tagStack: string[] = [];
   let i = 0;
