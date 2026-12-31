@@ -3380,6 +3380,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   .ni-article__body > p:first-of-type::first-letter{font-size:2.8em;padding-right:0.1em}
 }
 
+/* Anchors del TOC: el header sticky (~84px) no debe tapar el encabezado destino */
+.article-body :is(h2,h3,h4)[id],
+.ni-article__body :is(h2,h3,h4)[id]{
+  scroll-margin-top:96px;
+}
+
 
 /* ================================================================
    NICARAGUA INFORMATE — BYLINE / META RESPONSIVE (MÓVIL PULIDO)
