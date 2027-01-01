@@ -5,6 +5,8 @@ import type { MeniResult } from '@/lib/meni';
 import type { SupervisorDecision } from '@/lib/supervisor/types';
 import type { FactualitySignal } from './factuality-signals';
 import { sanitizeForFirestore } from './guardar-con-meni';
+import { issueKey, computeIssueStates, resolvedIssueKeys } from '@/lib/meni/issue-tracker';
+import type { QualityGateIssue } from '@/lib/meni/quality-gate/types';
 
 /**
  * BITÁCORA PERSISTENTE DE DECISIONES EDITORIALES (P1-1, Fase B)
@@ -51,6 +53,31 @@ export async function writeDecisionLog(
       domain: i.domain,
       problem: truncate(i.problem, 160),
     }));
+
+    // Estado de observaciones vs. la evaluación anterior del MISMO artículo
+    // (mismo slug). Permite responder "¿la observación ya fue atendida?":
+    // las claves presentes en ambas son PERSISTENTE, las nuevas NUEVA y
+    // las que desaparecieron quedan registradas como RESUELTA en la
+    // bitácora — nunca se re-emiten como si fueran nuevas.
+    const issueStates: Record<string, string> = {};
+    let resueltas: string[] = [];
+    let currentKeys: string[] = [];
+    try {
+      const prev = await previousIssueKeys(db, e.input.slug, e.attemptId);
+      const issues = (qg?.issues ?? []) as QualityGateIssue[];
+      currentKeys = issues.map((i) => i.issueKey ?? issueKey(i));
+      const states = computeIssueStates(
+        issues.map((i) => ({ ...i, issueKey: i.issueKey ?? issueKey(i) })),
+        prev,
+      );
+      for (const [k, v] of states) issueStates[k] = v;
+      resueltas = resolvedIssueKeys(
+        issues.map((i) => ({ ...i, issueKey: i.issueKey ?? issueKey(i) })),
+        prev,
+      );
+    } catch {
+      // La comparación de estados es observabilidad: nunca bloquea el log.
+    }
     const doc = sanitizeForFirestore({
       attemptId: e.attemptId,
       at: FieldValue.serverTimestamp(),
@@ -78,6 +105,9 @@ export async function writeDecisionLog(
               .map((i) => truncate(`${i.categoria}: ${i.mensaje}`, 120))
               .slice(0, 8),
             transcripcionPct: qg.explanationIndex?.porcentajeTranscripcion ?? null,
+            issueKeys: currentKeys.slice(0, 20),
+            issueStates: Object.keys(issueStates).length ? issueStates : null,
+            resueltas: resueltas.length ? resueltas.slice(0, 20) : null,
             duplicado: (qg.issues ?? []).some(
               (i) => /duplic/i.test(JSON.stringify(i)),
             ) || null,
@@ -107,6 +137,36 @@ export async function writeDecisionLog(
   } catch (err) {
     logger.warn('[decision-log] no se pudo escribir la bitácora', { attemptId: e.attemptId, error: String(err) });
   }
+}
+
+/**
+ * Devuelve las issueKeys de la evaluación anterior del mismo artículo
+ * (mismo slug, distinto attemptId), o set vacío si no hay historial.
+ * Consulta acotada y sin índice compuesto: filtra por slug y ordena en
+ * memoria. Solo lectura; los errores los absorbe el llamador.
+ */
+async function previousIssueKeys(
+  db: Firestore,
+  slug: string | undefined,
+  attemptId: string,
+): Promise<Set<string>> {
+  if (!slug) return new Set();
+  const snap = await db
+    .collection(COLLECTION)
+    .where('input.slug', '==', slug)
+    .limit(10)
+    .get();
+  const prev = snap.docs
+    .filter((d) => d.id !== attemptId)
+    .map((d) => ({ at: (d.data() as { at?: unknown }).at, keys: (d.data() as { qualityGate?: { issueKeys?: unknown } }).qualityGate?.issueKeys }))
+    .filter((d) => Array.isArray(d.keys) && d.keys.length > 0)
+    .sort((a, b) => {
+      const ta = a.at && typeof (a.at as { toMillis?: () => number }).toMillis === 'function' ? (a.at as { toMillis: () => number }).toMillis() : 0;
+      const tb = b.at && typeof (b.at as { toMillis?: () => number }).toMillis === 'function' ? (b.at as { toMillis: () => number }).toMillis() : 0;
+      return tb - ta;
+    });
+  const keys = prev[0]?.keys as string[] | undefined;
+  return new Set(keys ?? []);
 }
 
 /** Actualiza el registro con el resultado final del intento. Nunca lanza. */

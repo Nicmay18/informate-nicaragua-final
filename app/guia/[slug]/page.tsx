@@ -7,6 +7,7 @@ import AdsenseUnit from '@/components/AdsenseUnit';
 import { getCspNonce } from '@/lib/nonce';
 import { escapeJsonLd } from '@/lib/jsonld';
 import { sanitizeArticleHtml } from '@/lib/sanitize';
+import { markFirstParagraphForDropCap } from '@/lib/drop-cap';
 
 const SITE_URL = 'https://nicaraguainformate.com';
 const OG_IMAGE = `${SITE_URL}/logo.webp`;
@@ -124,6 +125,9 @@ export default async function EvergreenPage({ params }: { params: Promise<{ slug
 
   const nonce = await getCspNonce();
 
+  // Marcar el primer párrafo para aplicar drop cap
+  const contentWithDropCap = markFirstParagraphForDropCap(article.content);
+
   // Guías relacionadas: misma categoría primero, luego el resto — enlazado
   // interno real donde el lector ya está en modo "trámite/utilidad".
   const related = getAllEvergreen()
@@ -164,7 +168,7 @@ export default async function EvergreenPage({ params }: { params: Promise<{ slug
         </header>
 
         {/* Content */}
-        <div className="ni-article__body" dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(article.content) }} />
+        <div className="ni-article__body" dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(contentWithDropCap) }} />
 
         {/* FAQ Section */}
         <section style={{ marginTop: 48, paddingTop: 32, borderTop: '2px solid var(--border)' }}>

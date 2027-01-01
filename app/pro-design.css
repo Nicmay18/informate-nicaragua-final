@@ -3250,6 +3250,28 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .ni-article__body{font-size:1.125rem;line-height:1.75;color:var(--ni-text)}
 .ni-article__body p{margin-bottom:24px}
 .ni-article__body > p:first-child{font-size:1.25rem;line-height:1.6;color:var(--ni-navy);font-weight:500;margin-bottom:28px;padding-bottom:20px;border-bottom:2px solid var(--ni-border)}
+
+/* DROP CAP - Letra capital para el primer párrafo de guías */
+.ni-article__body p.drop-cap::first-letter {
+  font-family: 'Playfair Display', 'Merriweather', Georgia, serif;
+  font-weight: 900;
+  font-size: 4.5em;
+  line-height: 0.85;
+  float: left;
+  padding-right: 12px;
+  padding-top: 4px;
+  margin-right: 8px;
+  margin-bottom: -8px;
+  color: #8c1d18;
+}
+
+@media (max-width: 640px) {
+  .ni-article__body p.drop-cap::first-letter {
+    font-size: 3.5em;
+    padding-right: 8px;
+    padding-top: 2px;
+  }
+}
 .ni-article__body h2{font-family:'Merriweather',serif;font-size:1.6rem;font-weight:700;color:var(--ni-navy);margin-top:48px;margin-bottom:20px;padding-bottom:12px;border-bottom:3px solid var(--ni-gold);line-height:1.3}
 .ni-article__body h3{font-family:'Merriweather',serif;font-size:1.25rem;font-weight:700;color:var(--ni-navy);margin-top:32px;margin-bottom:14px}
 .ni-article__body a{color:var(--cat-deportes);text-decoration:underline;text-decoration-color:var(--ni-gold);text-underline-offset:3px;font-weight:500}

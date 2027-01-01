@@ -344,3 +344,27 @@ img {
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s ease-in-out infinite;
 }
+
+/* ===== DROP CAP (Letra Capital) - Primer párrafo de artículos ===== */
+.article-body > p:first-of-type::first-letter,
+article .article-body > p:first-of-type::first-letter {
+  font-family: 'Playfair Display', 'Merriweather', Georgia, serif;
+  font-weight: 900;
+  font-size: 4.5em;
+  line-height: 0.85;
+  float: left;
+  padding-right: 12px;
+  padding-top: 4px;
+  margin-right: 8px;
+  margin-bottom: -8px;
+  color: #8c1d18;
+}
+
+@media (max-width: 640px) {
+  .article-body > p:first-of-type::first-letter,
+  article .article-body > p:first-of-type::first-letter {
+    font-size: 3.5em;
+    padding-right: 8px;
+    padding-top: 2px;
+  }
+}
