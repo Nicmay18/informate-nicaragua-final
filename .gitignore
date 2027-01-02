@@ -250,3 +250,6 @@ public/data/meni-*.json
 .env.vercel-*
 
 .audit/
+
+# Wrangler local cache
+.wrangler/
