@@ -52,7 +52,7 @@ export default function EconomicBar() {
   const compraVenta =
     usd?.buy != null && usd?.sell != null
       ? `compra ${fmt(usd.buy)} · venta ${fmt(usd.sell)}`
-      : 'compra — · venta —';
+      : 'tasa única BCN';
 
   const cards = [
     {

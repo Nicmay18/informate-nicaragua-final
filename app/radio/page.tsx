@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Play, Pause, Volume2, Radio } from 'lucide-react';
 
 const STATIONS = [
-  { id: 'buenisima', name: 'La Buenísima', slogan: '¡La que te gusta!', url: 'https://cast.tunzilla.com/http://alba-ni-nicaradios-labuenisima.stream.mediatiquestream.com/index.m3u8', genre: 'Ranchera / Grupera / Cumbia', color: '#ef4444', freq: '93.1 FM', city: 'Managua' },
   { id: 'pachanguera', name: 'La Pachanguera', slogan: '¡Pura pachanga!', url: 'https://radio.garden/api/ara/content/listen/la-pachanguera-95-1-fm-managua/channel.mp3', genre: 'Tropical / Salsa / Latin Hits', color: '#f59e0b', freq: '95.1 FM', city: 'Managua' },
   { id: 'vivafm', name: 'Viva FM', slogan: 'La música que llevas dentro', url: 'https://stream.zeno.fm/78a5h5mfgg8uv', genre: 'Pop / Hits / Latino', color: '#10b981', freq: '98.3 FM', city: 'Managua' },
   { id: 'futura', name: 'Radio Futura', slogan: 'La emisora líder de Nicaragua', url: 'https://radio.garden/api/ara/content/listen/SjhzgGc8/channel.mp3', genre: 'Urbano / Reggaetón / Electrónica', color: '#8b5cf6', freq: '91.3 FM', city: 'Managua' },
