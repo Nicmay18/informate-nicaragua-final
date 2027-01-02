@@ -11,6 +11,7 @@ import { enhanceArticleHtml } from '@/lib/html';
 import { sanitizeArticleHtml } from '@/lib/sanitize';
 import { injectInternalLinks } from '@/lib/article-links';
 import { editorialCleanup, isSensitiveArticle, CLEANUP_ALLOWED_SLUGS, normalizeText, jaccardSimilarity } from '@/lib/editorial-cleanup';
+import { markFirstParagraphForDropCap } from '@/lib/drop-cap';
 import { trackViewAction } from '@/app/actions/track-view';
 
 // Sesion anonima compartida con JourneyTracker (30 min, sessionStorage).
@@ -158,6 +159,9 @@ export default function ArticlePage({ noticia, related = [], sponsor = null }: A
     !sensitiveArticle ||
     CLEANUP_ALLOWED_SLUGS.has(noticia.slug);
   const cleanedHtml = editorialCleanup(enhancedHtml || noticia.resumen || '', noticia.resumen, allowStructural);
+
+  // Marcar el primer párrafo para aplicar drop cap
+  const htmlWithDropCap = markFirstParagraphForDropCap(cleanedHtml);
 
   // Enlaces inline "Si te interesa" (máx 2) — se excluyen de "Lea también"
   const inlineLinks = (noticia.related_links || []).slice(0, 2);
@@ -449,7 +453,7 @@ export default function ArticlePage({ noticia, related = [], sponsor = null }: A
         )}
 
         {/* Contenido — limpieza editorial + sanitización antes de inyección para prevenir XSS */}
-        <div className="article-body" style={contentStyle} itemProp="articleBody" dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(injectInternalLinks(cleanedHtml, inlineLinks)) }} />
+        <div className="article-body" style={contentStyle} itemProp="articleBody" dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(injectInternalLinks(htmlWithDropCap, inlineLinks)) }} />
 
         {/* In-article Ad — lazy-loaded para no afectar LCP */}
         {!sensitiveArticle && (

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LinkPending from '@/components/LinkPending';
 
 interface PaginationWrapperProps {
   basePath: string;
@@ -29,12 +30,12 @@ export default function PaginationWrapper({ basePath, currentPage, totalPages, c
               className="ni-pagination__link"
               rel="prev"
             >
-              ← Anterior
+              ← Anterior<LinkPending />
             </Link>
           )}
           {start > 1 && (
             <>
-              <Link href={`${basePath}?page=1`} className="ni-pagination__link">1</Link>
+              <Link href={`${basePath}?page=1`} className="ni-pagination__link">1<LinkPending /></Link>
               {start > 2 && <span className="ni-pagination__ellipsis">…</span>}
             </>
           )}
@@ -46,13 +47,13 @@ export default function PaginationWrapper({ basePath, currentPage, totalPages, c
               style={{ fontWeight: p === currentPage ? 800 : 400 }}
               aria-current={p === currentPage ? 'page' : undefined}
             >
-              {p}
+              {p}<LinkPending />
             </Link>
           ))}
           {end < totalPages && (
             <>
               {end < totalPages - 1 && <span className="ni-pagination__ellipsis">…</span>}
-              <Link href={`${basePath}?page=${totalPages}`} className="ni-pagination__link">{totalPages}</Link>
+              <Link href={`${basePath}?page=${totalPages}`} className="ni-pagination__link">{totalPages}<LinkPending /></Link>
             </>
           )}
           {currentPage < totalPages && (
@@ -61,7 +62,7 @@ export default function PaginationWrapper({ basePath, currentPage, totalPages, c
               className="ni-pagination__link"
               rel="next"
             >
-              Siguiente →
+              Siguiente →<LinkPending />
             </Link>
           )}
         </nav>

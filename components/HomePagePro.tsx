@@ -11,6 +11,7 @@ import { FALLBACK_IMAGE } from '@/lib/types';
 import { RelativeTime, FullRelativeTime } from '@/components/ClientTime';
 import SidebarRedesign from '@/components/pro/SidebarRedesign';
 import SponsorBanner from '@/components/SponsorBanner';
+import NewsCard from '@/components/NewsCard';
 import type { AuspiciadorPublico } from '@/lib/ads/auspiciadores';
 import type { HomePageData } from '@/lib/db/homepage';
 import type { EvergreenArticle } from '@/lib/evergreen';
@@ -237,22 +238,14 @@ function SectionGrid({ titulo, slug, noticias, reverse }: { titulo: string; slug
           <div className="rd-byline"><RelativeTime date={principal.fecha} /></div>
         </article>
         <div className="rd-story-secondary">
-          {secundarias.slice(0, 2).map((n) => (
-            <article key={n.id} className="rd-item">
-              <Link href={`/noticias/${n.slug}`} className="rd-thumb" style={{ display: 'block' }}>
-                <Image
-                  src={getResponsiveImageUrl(n.imagen, 220)}
-                  alt={n.titulo}
-                  fill
-                  sizes="84px"
-                  style={{ objectFit: 'cover' }}
-                />
-              </Link>
-              <div>
-                <h4><Link href={`/noticias/${n.slug}`}>{n.titulo}</Link></h4>
-                <RelativeTime date={n.fecha} />
-              </div>
-            </article>
+          {secundarias.slice(0, 3).map((n) => (
+            <NewsCard 
+              key={n.id} 
+              noticia={n} 
+              variant="compact"
+              showImage={true}
+              relativeTime={true}
+            />
           ))}
         </div>
       </div>

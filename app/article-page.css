@@ -322,21 +322,26 @@
 }
 
 /* === LETRA CAPITAL (drop cap) — primer párrafo de artículos de noticias ===
-   Se limita a <article class="article-page"> (NewsArticle) para no aplicar
-   en páginas institucionales que reutilizan .article-body dentro de <main>. */
-article.article-page .article-body > p:first-of-type:not(.ni-sti)::first-letter {
-  font-family: 'Merriweather', Georgia, serif;
-  font-weight: 700;
-  font-size: 3.4em;
-  line-height: 0.82;
+   Se aplica a párrafos marcados con la clase .drop-cap */
+.article-body p.drop-cap::first-letter,
+.article-body > p.drop-cap::first-letter {
+  font-family: 'Playfair Display', 'Merriweather', Georgia, serif;
+  font-weight: 900;
+  font-size: 4.5em;
+  line-height: 0.85;
   float: left;
-  padding: 0.06em 0.14em 0 0;
+  padding-right: 12px;
+  padding-top: 4px;
+  margin-right: 8px;
+  margin-bottom: -8px;
   color: #8c1d18;
 }
 
 @media (max-width: 640px) {
-  article.article-page .article-body > p:first-of-type:not(.ni-sti)::first-letter {
-    font-size: 2.9em;
-    padding-right: 0.1em;
+  .article-body p.drop-cap::first-letter,
+  .article-body > p.drop-cap::first-letter {
+    font-size: 3.5em;
+    padding-right: 8px;
+    padding-top: 2px;
   }
 }

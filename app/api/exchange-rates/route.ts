@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 
 // Tipo de cambio oficial del córdoba publicado por el Banco Central de
-// Nicaragua (BCN): tabla de deslizamiento 2026, C$36.6243 por USD.
-// Vigencia de esta fila de la tabla: año 2026. Si el año cambia sin nueva
-// tabla publicada, el campo oficial pasa a null (nunca se inventa).
-const BCN_USD_OFICIAL_2026 = 36.6243;
+// Nicaragua (BCN). Tasa de deslizamiento 0%: C$36.6243 por USD.
+// Vigencia por año según comunicado oficial del BCN — si el año cambia sin
+// nueva publicación, el campo oficial pasa a null (nunca se inventa).
+// 2027 confirmado por BCN el 26-nov-2026: tasa sigue en 0% anual.
+const BCN_USD_OFICIAL_POR_ANIO: Record<number, number> = {
+  2026: 36.6243,
+  2027: 36.6243,
+};
 
 const BCN_SOURCE = 'Banco Central de Nicaragua (BCN)';
 const ECB_SOURCE = 'Banco Central Europeo (ECB)';
@@ -23,8 +27,7 @@ type RateEntry = {
 };
 
 function usdNioEntry(): RateEntry {
-  const official =
-    new Date().getUTCFullYear() === 2026 ? BCN_USD_OFICIAL_2026 : null;
+  const official = BCN_USD_OFICIAL_POR_ANIO[new Date().getUTCFullYear()] ?? null;
   // Compra/venta: el BCN no expone un endpoint público estable para el
   // mercado cambiario; se muestran como no disponibles en lugar de
   // inventar valores.

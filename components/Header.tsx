@@ -31,11 +31,13 @@ function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hoveredCat, setHoveredCat] = useState<string | null>(null);
   const [catNews, setCatNews] = useState<Record<string, MiniNoticia[]>>({});
   const [loadingCat, setLoadingCat] = useState<string | null>(null);
   const fetchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const fetchCategoryNews = async (slug: string) => {
     if (catNews[slug]) return;
@@ -83,11 +85,24 @@ function Header() {
     return () => document.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (searchOpen && searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
+  }, [searchOpen]);
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
       router.push(`/buscar?q=${encodeURIComponent(searchQuery.trim())}`);
+      setSearchOpen(false);
+      setSearchQuery('');
     }
+  };
+
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname.startsWith(href);
   };
 
   return (
@@ -103,21 +118,29 @@ function Header() {
               sizes="128px"
               className="ni-logo__img"
             />
-            <span className="ni-logo__wordmark">NICARAGUA INFORMATE</span>
+            <div className="ni-logo__text">
+              <span className="ni-logo__wordmark">NICARAGUA</span>
+              <span className="ni-logo__wordmark-sub">INFORMATE</span>
+            </div>
           </NoPrefetchLink>
 
           <nav className="ni-header__nav" aria-label="Navegación principal">
             <ul className="ni-nav">
               {NAV_LINKS.map((link) => {
                 const cat = CATEGORIES.find(c => `/categoria/${c.slug}` === link.href);
+                const active = isActive(link.href);
                 return (
                   <li
                     key={link.href}
-                    className="ni-nav-item"
+                    className={`ni-nav-item ${active ? 'ni-nav-item--active' : ''}`}
                     onMouseEnter={cat ? () => handleCatEnter(cat.slug) : undefined}
                     onMouseLeave={cat ? handleCatLeave : undefined}
                   >
-                    <NoPrefetchLink href={link.href} className="ni-nav-link" aria-current={pathname === link.href ? 'page' : undefined}>
+                    <NoPrefetchLink
+                      href={link.href}
+                      className={`ni-nav-link ${active ? 'ni-nav-link--active' : ''}`}
+                      aria-current={active ? 'page' : undefined}
+                    >
                       {link.label}
                     </NoPrefetchLink>
                     {cat && hoveredCat === cat.slug && (
@@ -153,28 +176,32 @@ function Header() {
           <div className="ni-header__actions">
             <NoPrefetchLink href="/radio" className="ni-live-btn" aria-label="Radio en vivo">
               <span className="ni-live-dot" aria-hidden="true" />
-              EN VIVO
+              <span className="ni-live-btn__text">EN VIVO</span>
             </NoPrefetchLink>
 
-            <form onSubmit={handleSearch} className="ni-search-form">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar..."
-                aria-label="Buscar noticias"
-                className="ni-search-input"
-              />
+            <div className={`ni-search-container ${searchOpen ? 'ni-search-container--open' : ''}`}>
+              <form onSubmit={handleSearch} className="ni-search-form">
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Buscar noticias..."
+                  aria-label="Buscar noticias"
+                  className="ni-search-input"
+                />
+              </form>
               <button
-                type="submit"
                 className="ni-search-btn"
-                aria-label="Buscar noticias"
+                onClick={() => setSearchOpen(!searchOpen)}
+                aria-label={searchOpen ? 'Cerrar búsqueda' : 'Abrir búsqueda'}
+                aria-expanded={searchOpen}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
               </button>
-            </form>
+            </div>
 
             <button
               className="ni-hamburger"
@@ -188,7 +215,7 @@ function Header() {
         </div>
       </header>
 
-      {/* Menú móvil */}
+      {/* Menú móvil mejorado */}
       {menuOpen && (
         <div className="ni-mobile-menu" role="dialog" aria-modal="true">
           <div className="ni-mobile-menu__overlay" onClick={() => setMenuOpen(false)} role="button" aria-label="Cerrar menú" tabIndex={-1} />
@@ -200,14 +227,35 @@ function Header() {
             >
               ✕
             </button>
+            <div className="ni-mobile-menu__header">
+              <Image
+                src="/logo.webp"
+                alt="Nicaragua Informate"
+                width={40}
+                height={40}
+                className="ni-mobile-menu__logo"
+              />
+              <div>
+                <span className="ni-mobile-menu__brand">NICARAGUA</span>
+                <span className="ni-mobile-menu__brand-sub">INFORMATE</span>
+              </div>
+            </div>
             <ul className="ni-mobile-menu__nav">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <NoPrefetchLink href={link.href} onClick={() => setMenuOpen(false)} aria-current={pathname === link.href ? 'page' : undefined}>
-                    {link.label}
-                  </NoPrefetchLink>
-                </li>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const active = isActive(link.href);
+                return (
+                  <li key={link.href} className={active ? 'ni-mobile-menu__item--active' : ''}>
+                    <NoPrefetchLink
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={active ? 'page' : undefined}
+                      className={active ? 'ni-mobile-menu__link--active' : ''}
+                    >
+                      {link.label}
+                    </NoPrefetchLink>
+                  </li>
+                );
+              })}
               <li><NoPrefetchLink href="/radio" onClick={() => setMenuOpen(false)}>Radio en vivo</NoPrefetchLink></li>
             </ul>
           </nav>
