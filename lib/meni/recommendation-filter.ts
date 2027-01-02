@@ -29,11 +29,15 @@ function isAnsweredInText(recommendation: string, text: string): boolean {
     .split(/\s+/)
     .filter((w) => w.length > 3 && !['para', 'como', 'debe', 'falta', 'agregar', 'incluir', 'respuesta', 'donde', 'cuando', 'quien', 'fue', 'hace', 'esta', 'cuales', 'cuantos', 'cuantas'].includes(w));
 
-  // Evidencia semántica: una recomendación está respondida si la mitad
-  // o más de sus palabras clave aparecen en el texto.
+  // Evidencia semántica: una recomendación está respondida cuando la
+  // mayoría (≥60%) de sus palabras clave aparecen en el texto. El umbral
+  // anterior (≥50%) marcaba como "atendida" una recomendación con la
+  // mitad de sus términos mencionados de pasada — el texto seguía sin
+  // responder la pregunta central y MENI no la re-emitía… o la re-emitía
+  // como nueva. 60% exige cobertura real sin exigir repetición literal.
   if (keywords.length === 0) return false;
   const matches = keywords.filter((k) => nText.includes(k)).length;
-  return matches >= Math.ceil(keywords.length / 2);
+  return matches >= Math.ceil(keywords.length * 0.6);
 }
 
 function appliesToProfile(mensaje: string, profile: MeniContentProfile): boolean {
@@ -74,7 +78,16 @@ export function filterRecommendations(
   resumen?: string,
 ): MeniRecomendacion[] {
   const text = `${titulo} ${contenido} ${resumen || ''}`;
+  const seen = new Set<string>();
   return recomendaciones
     .filter((r) => appliesToProfile(r.mensaje, profile))
-    .filter((r) => !isAnsweredInText(r.mensaje, text));
+    .filter((r) => !isAnsweredInText(r.mensaje, text))
+    // Dedup: la misma observación no debe emitirse dos veces en una
+    // misma evaluación (p. ej. acciones del EditorialDecision repetidas).
+    .filter((r) => {
+      const key = normalize(r.mensaje).slice(0, 80);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
 }

@@ -61,7 +61,7 @@ const HORAS_REGEX = /\b(?:\d{1,2}:\d{2}(?:\s*(?:am|pm))?)\b/gi;
 
 // Cifras: soporta separadores de miles, decimales y unidades/sustantivos de conteo.
 const CIFRAS_UNIDADES = '(?:millones|mil|mill[oó]n|por ciento|%|c[oó]rdobas|d[oó]lares|USD|kg|g|mm|cm|km|metros|hect[aá]reas|manzanas|puntos)';
-const CIFRAS_SUSTANTIVOS = '(?:estudiantes?|mochilas?|paquetes?|uniformes?|[uú]tiles?|centros?|escolares?|escuelas?|viviendas?|familias?|beneficiarios?|personas?|habitantes?|comunidades?|trabajadores?|empleos?|niñ[oa]s?|adultos?|mayores?|j[oó]venes?|c[oó]rdobas|d[oó]lares|USD)';
+const CIFRAS_SUSTANTIVOS = '(?:estudiantes?|mochilas?|paquetes?|uniformes?|[uú]tiles?|centros?|escolares?|escuelas?|viviendas?|familias?|beneficiarios?|personas?|habitantes?|comunidades?|trabajadores?|empleos?|niñ[oa]s?|adultos?|mayores?|j[oó]venes?|c[oó]rdobas|d[oó]lares|USD|estudios?|investigaci[oó]n(?:es)?|cohortes?|muestras?|participantes?|encuestas?|casos?|an[aá]lisis|pacientes?|sujetos?|voluntarios?|respondentes?|entrevistados?|a[ñn]os?|meses?|semanas?|d[ií]as?|horas?|minutos?|pasos?|repeticiones?|series?|grupos?|equipos?|partidos?|juegos?|goles?|edici[oó]n(?:es)?|versiones?|modelos?|programas?|proyectos?|campañas?|operativos?|rondas?|etapas?|fases?|niveles?|categor[ií]as?|tipos?|clases?|especies?|s[ií]ntomas?|enfermedades?|virus|bacterias?|municipios?|departamentos?|barrios?|colonias?|calles?|avenidas?|carreteras?|kil[oó]metros?|dosis?|sesiones?|consultas?|citas?|votos?|esca[ñn]os?|diputados?|senadores?|ministros?|regidores?|delegados?|concejales?)';
 const CIFRAS_REGEX = new RegExp(
   '\\b(?:C?\\$[\\d.,]+|\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)(?:(?:\\s*' + CIFRAS_UNIDADES + ')|(?:\\s+' + CIFRAS_SUSTANTIVOS + '))?\\b',
   'gi'

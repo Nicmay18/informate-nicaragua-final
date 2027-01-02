@@ -27,6 +27,8 @@ import {
 } from './validator';
 import { applyAutoFix } from './autoFix';
 import { findGenerationDefects } from '@/lib/editorial/content-integrity';
+import { validateArticleStructure } from '@/lib/meni/html-structure';
+import { withIssueKeys } from '@/lib/meni/issue-tracker';
 import { computeExplanationIndex, computeOriginalityPercent, computeEditorScore } from './editorScore';
 import { detectParagraphTranscription } from './transcription-detector';
 import { countHeadings } from '@/lib/utils/html-text';
@@ -77,6 +79,19 @@ export function runQualityGate(input: QualityGateInput, porQueLeerAqui?: string)
   const transcription = detectParagraphTranscription(input.contenido, input.fuenteOriginal);
   issues.push(...transcription.issues);
 
+  // Validación ESTRUCTURAL del HTML (distinta del render visual: el drop
+  // cap es CSS ::first-letter — aquí solo se verifica la precondición
+  // estructural, nunca se juzga el pintado).
+  issues.push(
+    ...validateArticleStructure(input.contenido).map((h): QualityGateIssue => ({
+      categoria: 'estructura_html',
+      severidad: h.severidad,
+      mensaje: h.mensaje,
+      evidencia: h.codigo,
+      corregible: false,
+    })),
+  );
+
   if (input.stage === 'POST_LLM' && !useSource) {
     // Solo cuando no hay fuente de verdad editorial se evalúan estos criterios aquí.
     issues = [...issues, ...detectServiceValue(perfil, textoPlano)];
@@ -121,6 +136,24 @@ export function runQualityGate(input: QualityGateInput, porQueLeerAqui?: string)
       corregible: false,
     })),
   ];
+
+  // Deduplicación intra-evaluación: el mismo problema (misma categoría +
+  // mismo mensaje) no debe penalizar dos veces — conserva la mayor
+  // severidad si las evidencias difieren.
+  {
+    const rank: Record<string, number> = { info: 0, warning: 1, blocking: 2 };
+    const dedup = new Map<string, QualityGateIssue>();
+    for (const issue of issuesRestantes) {
+      const key = `${issue.categoria}|${issue.mensaje}`;
+      const prev = dedup.get(key);
+      if (!prev || (rank[issue.severidad] ?? 0) > (rank[prev.severidad] ?? 0)) dedup.set(key, issue);
+    }
+    issuesRestantes = [...dedup.values()];
+  }
+
+  // Clave estable por observación → permite marcar NUEVA/PERSISTENTE y
+  // detectar RESUELTA contra la evaluación anterior del mismo artículo.
+  issuesRestantes = withIssueKeys(issuesRestantes);
 
   // Si Editorial Brain ya decidió, usamos su veredicto y no volvemos a calcular originalidad/score.
   let originalidadPorcentaje: number;

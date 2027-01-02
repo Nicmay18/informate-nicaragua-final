@@ -441,9 +441,33 @@ export function runReaderJourney(input: ReaderJourneyInput): ReaderJourneyResult
     const enH2 = palabras.filter(w => h2s.some(h => h.includes(w))).length;
     return (enTexto + enH2) >= Math.ceil(palabras.length * 0.3);
   };
+
+  // Brecha "contexto nacional": los items piden literalmente la palabra
+  // 'nacional'/'Nicaragua', pero un artículo puede cumplirla semánticamente
+  // mencionando la población nicaragüense, Managua, departamentos o el
+  // territorio — sin usar la palabra 'nacional'. Antes bastaba una sola
+  // mención de 'Nicaragua' para quedar cubierto por el filtro léxico, y
+  // a la inversa el filtro léxico exigía las palabras exactas del item y
+  // marcaba brecha aunque el artículo SÍ explicara la aplicación local
+  // (caso real: artículo de caminar/7.000 pasos con población adulta de
+  // Nicaragua y departamentos). Se exige un ancla nacional FUERTE para no
+  // dar por cubierta una conexión meramente nominal.
+  const ANCLAS_NACIONALES = [
+    'nicaraguense', 'poblacion nicaraguense', 'territorio nacional',
+    'nivel nacional', 'en todo el pais', 'poblacion del pais',
+    'poblacion de nicaragua', 'managua', 'departamento',
+  ];
+  const itemPideContextoNacional = (item: string): boolean => {
+    const n = norm(item);
+    return /\b(?:nacional|nicaragua)\b/.test(n) || /\ben\s+(?:el\s+)?pais\b/.test(n) || /\bdepartamentos?\b/.test(n);
+  };
+  const cubiertoPorContextoNacional = (item: string): boolean =>
+    itemPideContextoNacional(item) && ANCLAS_NACIONALES.some((a) => textoNorm.includes(a));
+
   const brechaDeConocimiento = queNecesitaSaber.filter(
     (n) => !queSabe.some((s) => n.toLowerCase().includes(s.toLowerCase().split(' ')[0]))
-      && !cubiertoPorArticulo(n),
+      && !cubiertoPorArticulo(n)
+      && !cubiertoPorContextoNacional(n),
   );
 
   const score = computeScore(queSabe, queNecesitaSaber, queEntendera, queRecordara);

@@ -92,6 +92,40 @@ function esNotaMultiEvento(entidades: EntityMap, textoPlano: string): boolean {
   return incidentes >= 3 || entidades.lugares.length >= 3;
 }
 
+/**
+ * Localiza la evidencia dentro del texto plano (los saltos de línea de
+ * htmlToPlainText corresponden a bloques HTML → cada chunk ≈ un párrafo).
+ * Devuelve el índice 1-based del párrafo, o undefined si no se encuentra.
+ */
+export function parrafoDeEvidencia(textoPlano: string, evidencia: string): number | undefined {
+  const needle = (evidencia || '').toLowerCase().trim().slice(0, 60);
+  if (!needle) return undefined;
+  const chunks = textoPlano.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+  const idx = chunks.findIndex((c) => c.toLowerCase().includes(needle));
+  return idx >= 0 ? idx + 1 : undefined;
+}
+
+// Marcadores geográficos/horarios: si cada hora del texto aparece en un
+// contexto que nombra un territorio o zona horaria distinta, las horas NO
+// son contradictorias — son la misma medianoche/madrugada en husos
+// diferentes (caso real: nota "El 2027 ya llegó a varios países").
+const RE_GEO_HORA = /\b(?:argentina|bolivia|brasil|canad[aá]|chile|china|colombia|costa\s+ríca|cuba|ecuador|el\s+salvador|españa|estados\s+unidos|francia|guatemala|honduras|india|inglaterra|italia|jap[oó]n|kiribati|m[eé]xico|nueva\s+zelanda|paraguay|per[uú]|portugal|puerto\s+rico|rep[uú]blica\s+dominicana|reino\s+unido|samoa|uruguay|venezuela|vanuatu|zona\s+horaria|husos\s+horarios?|horario\s+de\s+verano|medianoche|madrugada|hora\s+local|utc\s*[+-]\s*\d+)\b/gi;
+
+function horasEnTerritoriosDistintos(textoPlano: string, horas: string[]): boolean {
+  if (horas.length <= 2) return false;
+  const lower = textoPlano.toLowerCase();
+  const geos = new Set<string>();
+  for (const h of horas) {
+    const idx = lower.indexOf(h.toLowerCase());
+    if (idx === -1) continue;
+    const ctx = lower.slice(Math.max(0, idx - 140), idx + h.length + 140);
+    for (const m of ctx.matchAll(RE_GEO_HORA)) geos.add(m[0].toLowerCase());
+  }
+  // Declaración explícita de múltiples husos/horarios en el artículo.
+  const declaraHusos = /\b(?:huso\s+horario|zona\s+horaria|horarios?\s+locales|medianoche\s+llega\s+primero|horas?\s+locales)\b/i.test(textoPlano);
+  return geos.size >= 2 || (declaraHusos && geos.size >= 1);
+}
+
 // Si entre el desenlace mortal y la acción posterior aparece un nombre propio
 // nuevo, probablemente son personas distintas (falso positivo típico en notas
 // multi-caso: "Juan falleció... luego María fue trasladada").
@@ -119,17 +153,24 @@ export function detectInternalContradictions(entidades: EntityMap, textoPlano: s
           ? `La persona "${nombre}" aparece con edades distintas: ${lista}. Nota multi-evento: verificar si son personas distintas con el mismo nombre.`
           : `La persona "${nombre}" aparece con edades distintas: ${lista}`,
         evidencia: lista,
+        parrafo: parrafoDeEvidencia(textoPlano, nombre),
         corregible: false,
       });
     }
   }
 
   if (entidades.horas.length > 2) {
+    const multiTerritorio = horasEnTerritoriosDistintos(textoPlano, entidades.horas);
     issues.push({
       categoria: 'contradiccion',
-      severidad: multiEvento ? 'info' : 'warning',
-      mensaje: `Se mencionan varias horas distintas, verificar consistencia: ${entidades.horas.join(' / ')}`,
+      // Horas en territorios/zona horaria distintos NO son contradictorias:
+      // bajan a 'info' con mensaje explicativo (trazabilidad, no veto).
+      severidad: multiEvento || multiTerritorio ? 'info' : 'warning',
+      mensaje: multiTerritorio
+        ? `Varias horas corresponden a territorios o zona horaria distintos — verificar, no son necesariamente contradictorias: ${entidades.horas.join(' / ')}`
+        : `Se mencionan varias horas distintas, verificar consistencia: ${entidades.horas.join(' / ')}`,
       evidencia: entidades.horas.join(', '),
+      parrafo: parrafoDeEvidencia(textoPlano, entidades.horas[0]),
       corregible: false,
     });
   }
@@ -219,6 +260,7 @@ export function detectChronologyIssues(textoPlano: string): QualityGateIssue[] {
           mensaje: otraPersona
             ? `Posible cronología entre personas distintas: fallecimiento el ${dayDeath} de ${monthDeath} y atención médica el ${dayTransfer} de ${monthTransfer}. Verificar que sean el mismo caso.`
             : `Cronología imposible: se reporta el fallecimiento el ${dayDeath} de ${monthDeath} y la atención médica el ${dayTransfer} de ${monthTransfer}.`,
+          parrafo: parrafoDeEvidencia(textoPlano, match[0]),
           corregible: false,
         });
         break;
@@ -235,6 +277,7 @@ export function detectChronologyIssues(textoPlano: string): QualityGateIssue[] {
       mensaje: otraPersona
         ? 'Posible cronología entre personas distintas: un desenlace mortal seguido de atención médica puede referirse a otro caso. Verificar.'
         : 'Cronología incoherente: se describe un desenlace mortal y luego una acción posterior con vida.',
+      parrafo: parrafoDeEvidencia(textoPlano, match[0]),
       corregible: false,
     });
     break;
@@ -304,6 +347,7 @@ export function detectUnsupportedClaims(textoPlano: string): QualityGateIssue[] 
         severidad: 'warning',
         mensaje: `Afirmación absoluta sin respaldo detectada: "${match[0]}"`,
         evidencia: match[0],
+        parrafo: parrafoDeEvidencia(textoPlano, match[0]),
         corregible: true,
       });
     }

@@ -34,11 +34,25 @@ export interface QualityGateIssue {
     | 'valor_diferencial'
     | 'explicacion'
     | 'originalidad'
-    | 'defecto_mecanico';
+    | 'defecto_mecanico'
+    | 'estructura_html';
   severidad: QualityGateSeverity;
   mensaje: string;
   evidencia?: string;
+  /** Índice 1-based del párrafo donde se localiza la evidencia.
+   *  Solo se informa cuando la observación es localizable; las carencias
+   *  de documento completo (servicio, contexto) NO llevan párrafo — así
+   *  ningún módulo puede atribuirlas incorrectamente a un solo bloque. */
+  parrafo?: number;
   corregible: boolean;
+  /** Clave estable de la observación (regla + evidencia normalizada).
+   *  Permite comparar evaluaciones sucesivas del mismo artículo:
+   *  una observación presente en la evaluación anterior y ausente ahora
+   *  está RESUELTA; presente en ambas es PERSISTENTE. */
+  issueKey?: string;
+  /** Estado respecto a la evaluación anterior del mismo contenido.
+   *  Solo se informa cuando existe historial comparable (mismo articleHash). */
+  estado?: 'NUEVA' | 'PERSISTENTE' | 'RESUELTA';
 }
 
 export interface QualityGateCorrection {

@@ -104,6 +104,18 @@ const RE_SUCESO = /\b(asesin|homicidio|falleci|muert|deten|arrest|acusad|señala
 // positivo). Con clases de letras explícitas "robó" solo casa como palabra.
 const RE_DELITO_AFIRMADO = /(^|[^a-záéíóúñü])(asesin(?:ó|aron)|mat(?:ó|aron)|rob(?:ó|aron)|viol(?:ó|aron)|estaf(?:ó|aron)|secuestr(?:ó|aron)|atropell(?:ó|aron))(?![a-záéíóúñü])/i;
 const RE_NOMBRE_PROPIO = /\b[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){1,2}\b/g;
+// Siglas institucionales como fuente: "según el INDES", "informó la OMS",
+// "de acuerdo con la ANRH". RE_NOMBRE_PROPIO exige 2-3 palabras
+// capitalizadas y nunca captura acrónimos — sin esta regla una nota
+// correctamente atribuida a una sigla recibía SOURCE_MISSING mientras el
+// forense sí reconocía la atribución (inconsistencia entre módulos).
+// Mínimo 3 letras mayúsculas para no capturar "EE"/"UU" sueltos.
+const RE_FUENTE_ACRONIMO = /\b[A-ZÁÉÍÓÚÑ]{3,}(?:\.[A-ZÁÉÍÓÚÑ]{2,})*\b/g;
+// Palabras en mayúsculas que NO son fuentes (títulos, énfasis, siglas gramaticales).
+const ACRONIMO_NO_FUENTE = new Set([
+  'AÑO', 'NUEVO', 'NUEVA', 'PAIS', 'PARA', 'CON', 'DEL', 'LOS', 'LAS',
+  'MAYOR', 'MENOR', 'TODO', 'TODA', 'MAS', 'MAS', 'SI', 'NO', 'ES', 'EN', 'DE',
+]);
 // Fuentes nombradas: catálogo canónico compartido (./known-sources) —
 // antes era una lista local más pobre que la del extractor, lo que marcaba
 // SOURCE_MISSING sobre fuentes institucionales reales (SINAPRED, MINED,
@@ -183,6 +195,9 @@ export function analyzeTrust(input: {
     // oración = fuente nombrada.
     if (RE_ATRIBUCION.test(s)) {
       for (const m of s.matchAll(RE_NOMBRE_PROPIO)) fuentes.add(m[0]);
+      for (const m of s.matchAll(RE_FUENTE_ACRONIMO)) {
+        if (!ACRONIMO_NO_FUENTE.has(m[0])) fuentes.add(m[0]);
+      }
     }
     for (const m of s.matchAll(RE_NOMBRE_PROPIO)) entidades.add(m[0]);
 
