@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import OptimizedImage from './OptimizedImage';
+import NewsCard from './NewsCard';
 import { getCategory } from '@/lib/constants';
 import { formatDateES } from '@/lib/formateo';
 import type { Noticia } from '@/lib/types';
@@ -28,11 +29,11 @@ export default function NoticiasList({ noticias }: NoticiasListProps) {
         <Link href={`/noticias/${featured.slug}`} className="ni-noticias-featured__link">
           <div className="ni-noticias-featured__image">
             {featured.imagen ? (
-              <OptimizedImage 
-                src={featured.imagen} 
-                alt={featured.titulo} 
-                variant="hero" 
-                fill 
+              <OptimizedImage
+                src={featured.imagen}
+                alt={featured.titulo}
+                variant="hero"
+                fill
                 priority={true}
                 style={{ objectFit: 'cover' }}
               />
@@ -56,44 +57,16 @@ export default function NoticiasList({ noticias }: NoticiasListProps) {
         </Link>
       </article>
 
-      {/* Grid de noticias */}
+      {/* Grid de noticias — NewsCard unificado (misma tarjeta que portada/categorías) */}
       <div className="ni-noticias-grid">
-        {rest.map((n, index) => {
-          const cat = getCategory(n.categoria);
-          const isFirstRow = index < 3;
-          return (
-            <article key={n.slug} className={`ni-news-card ${isFirstRow ? 'ni-news-card--compact' : ''}`}>
-              <Link href={`/noticias/${n.slug}`} className="ni-news-card__link">
-                {n.imagen && (
-                  <div className="ni-news-card__image-wrapper">
-                    <OptimizedImage 
-                      src={n.imagen} 
-                      alt={n.titulo} 
-                      variant="card" 
-                      fill 
-                      priority={index < 6}
-                      style={{ objectFit: 'cover' }}
-                    />
-                    <span className="ni-news-card__category" style={{ backgroundColor: cat.color }}>
-                      {cat.name}
-                    </span>
-                  </div>
-                )}
-                <div className="ni-news-card__content">
-                  <h3 className="ni-news-card__title">{n.titulo}</h3>
-                  {n.resumen && (
-                    <p className="ni-news-card__excerpt">{n.resumen}</p>
-                  )}
-                  <div className="ni-news-card__meta">
-                    <time dateTime={n.fecha} className="ni-news-card__date">
-                      {formatDateES(n.fecha)}
-                    </time>
-                  </div>
-                </div>
-              </Link>
-            </article>
-          );
-        })}
+        {rest.map((n, index) => (
+          <NewsCard
+            key={n.slug}
+            noticia={n}
+            variant="default"
+            priority={index < 6}
+          />
+        ))}
       </div>
     </section>
   );
