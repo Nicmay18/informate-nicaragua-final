@@ -122,6 +122,10 @@ export default async function NoticiasPage({ searchParams }: { searchParams: Pro
         <span className="ni-breadcrumbs__sep">/</span>
         <span>Todas las noticias</span>
       </nav>
+      <header className="ni-page-header">
+        <h1 className="ni-page-header__title">Todas las Noticias</h1>
+        <p className="ni-page-header__desc">Últimas noticias de Nicaragua. Cobertura nacional e internacional verificada desde Managua.</p>
+      </header>
       <PaginationWrapper
         basePath="/noticias"
         currentPage={currentPage}

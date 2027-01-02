@@ -7,6 +7,10 @@ import { slugToCategory, categoryToSlug } from '@/lib/types';
 import { resolvePage } from '@/lib/pagination';
 import type { Noticia } from '@/lib/types';
 import { logger } from '@/lib/logger';
+import { getCspNonce } from '@/lib/nonce';
+import { escapeJsonLd } from '@/lib/jsonld';
+import { buildBreadcrumbJsonLdEnhanced, buildCollectionPageJsonLd } from '@/lib/seo/schema';
+import '@/app/home-redesign.css';
 
 const SITE_URL = 'https://nicaraguainformate.com';
 
@@ -143,13 +147,51 @@ export default async function CategoriaPage({
     notFound();
   }
 
+  const nonce = await getCspNonce();
+  const canonicalUrl = `${SITE_URL}/categoria/${slugLower}`;
+  const categoryDescription = CATEGORIA_META[slugLower]?.description
+    || `Últimas noticias de ${catName} en Nicaragua Informate.`;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLdEnhanced(catName);
+  const collectionJsonLd = noticias.length > 0
+    ? buildCollectionPageJsonLd({
+        name: `${catName} | Nicaragua Informate`,
+        description: categoryDescription,
+        url: canonicalUrl,
+        items: noticias.map((noticia) => ({
+          '@type': 'ListItem' as const,
+          url: `${SITE_URL}/noticias/${noticia.slug}`,
+          name: noticia.titulo,
+        })),
+      })
+    : null;
+
   return (
-    <PaginationWrapper
-      basePath={`/categoria/${slugLower}`}
-      currentPage={currentPage}
-      totalPages={totalPages}
-    >
-      <CategoryPagePro noticias={noticias} categoryName={catName} categorySlug={slugLower} page={currentPage} />
-    </PaginationWrapper>
+    <>
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{ __html: escapeJsonLd(breadcrumbJsonLd) }}
+      />
+      {collectionJsonLd && (
+        <script
+          type="application/ld+json"
+          nonce={nonce}
+          dangerouslySetInnerHTML={{ __html: escapeJsonLd(collectionJsonLd) }}
+        />
+      )}
+      <PaginationWrapper
+        basePath={`/categoria/${slugLower}`}
+        currentPage={currentPage}
+        totalPages={totalPages}
+      >
+        <CategoryPagePro
+          noticias={noticias}
+          categoryName={catName}
+          categorySlug={slugLower}
+          page={currentPage}
+          totalCount={totalCount}
+        />
+      </PaginationWrapper>
+    </>
   );
 }

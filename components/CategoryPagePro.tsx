@@ -2,108 +2,185 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { formatDistanceToNow } from 'date-fns';
-import { es } from 'date-fns/locale';
+import type { CSSProperties } from 'react';
 import type { Noticia } from '@/lib/types';
+import { CATEGORIES } from '@/lib/constants';
+import NewsCard from '@/components/NewsCard';
+import LinkPending from '@/components/LinkPending';
+import { extractoSeguro } from '@/lib/eeat-helpers';
+import { formatDateTime, tiempoLectura } from '@/lib/formateo';
+import { getResponsiveImageUrl } from '@/lib/image-utils';
 
-function timeAgo(dateInput: unknown): string {
-  const dateStr = typeof dateInput === 'string' ? dateInput : '';
-  try {
-    const d = new Date(dateStr);
-    if (isNaN(d.getTime())) return '';
-    return formatDistanceToNow(d, { addSuffix: true, locale: es });
-  } catch {
-    return '';
-  }
-}
+const CATEGORY_NAV_SLUGS = [
+  'sucesos',
+  'nacionales',
+  'espectaculos',
+  'deportes',
+  'tecnologia',
+  'internacionales',
+] as const;
 
-function catClass(cat?: string) {
-  const slug = cat?.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]/g, '');
-  const map: Record<string, string> = { sucesos: 'sucesos', nacionales: 'nacionales', espectaculos: 'espectaculos', deportes: 'deportes', tecnologia: 'tecnologia', tecnologa: 'tecnologia', internacionales: 'internacionales' };
-  return map[slug || ''] || 'nacionales';
-}
-
-const CATEGORY_DESCRIPTIONS: Record<string, string> = {
-  sucesos: 'Reportes de sucesos en Nicaragua: accidentes de tránsito, hechos policiales, emergencias y seguridad ciudadana en tiempo real.',
-  nacionales: 'Noticias nacionales de Nicaragua: política, economía, infraestructura, educación, salud y desarrollo social desde Managua.',
-  internacionales: 'Noticias internacionales relevantes para Nicaragua: Centroamérica, Estados Unidos, Europa y eventos globales.',
-  tecnologia: 'Avances tecnológicos en Nicaragua: internet, telecomunicaciones, startups, transformación digital y redes sociales.',
-  deportes: 'Resultados, fichajes y noticias del deporte nicaragüense. Liga Primera, selección nacional, béisbol, boxeo y atletismo.',
-  espectaculos: 'Farándula, música, cine, televisión y eventos culturales de Nicaragua y el mundo del entretenimiento.',
-};
+const FALLBACK_ACCENT = '#0E6E6A';
 
 interface CategoryPageProProps {
   noticias: Noticia[];
   categoryName: string;
   categorySlug: string;
   page?: number;
+  totalCount?: number;
 }
 
-export default function CategoryPagePro({ noticias, categoryName, categorySlug, page = 1 }: CategoryPageProProps) {
-  const description = CATEGORY_DESCRIPTIONS[categorySlug] || `Últimas noticias de ${categoryName} en Nicaragua.`;
-  const currentPage = page;
+function findCategory(slug: string, name: string) {
+  return CATEGORIES.find((cat) => cat.slug === slug || cat.name === name);
+}
+
+function readingMinutes(noticia: Noticia): number {
+  if (typeof noticia.palabras === 'number' && noticia.palabras > 0) {
+    return Math.max(1, Math.ceil(noticia.palabras / 200));
+  }
+  return tiempoLectura(noticia.resumen || '');
+}
+
+function cardPresentation(index: number): { variant: 'horizontal' | 'compact' | 'default'; layout: 'lead' | 'compact' | 'standard' } {
+  if (index === 0) return { variant: 'horizontal', layout: 'lead' };
+  if (index === 3) return { variant: 'compact', layout: 'compact' };
+  return { variant: 'default', layout: 'standard' };
+}
+
+export default function CategoryPagePro({ noticias, categoryName, categorySlug, page = 1, totalCount = 0 }: CategoryPageProProps) {
+  const currentCategory = findCategory(categorySlug, categoryName);
+  const accent = currentCategory?.color || FALLBACK_ACCENT;
+  const description = currentCategory?.description || `Últimas noticias de ${categoryName} en Nicaragua, ordenadas de la más reciente a la más antigua.`;
+  const [featured, ...rest] = noticias;
+  const featuredDek = featured ? extractoSeguro(featured.resumen) : '';
+  const navCategories = CATEGORY_NAV_SLUGS
+    .map((slug) => CATEGORIES.find((cat) => cat.slug === slug))
+    .filter((cat): cat is (typeof CATEGORIES)[number] => Boolean(cat));
 
   return (
-    <div className="ni-cat-page">
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="ni-breadcrumb">
-        <ol className="ni-breadcrumb__list">
-          <li><Link href="/">Inicio</Link></li>
-          <li><Link href="/noticias">Noticias</Link></li>
-          <li aria-current="page">{categoryName}</li>
-        </ol>
+    <div
+      className="rd-cat-page"
+      style={{ '--cat-accent': accent } as CSSProperties}
+    >
+      <nav className="rd-cat-breadcrumb" aria-label="Miga de pan">
+        <Link href="/">Inicio</Link>
+        <span className="rd-cat-breadcrumb__sep" aria-hidden="true">/</span>
+        <Link href="/noticias">Noticias</Link>
+        <span className="rd-cat-breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">{categoryName}</span>
       </nav>
 
-      {/* Header de categoría con contenido único */}
-      <header className="ni-cat-page__header">
-        <h1 className="ni-cat-page__title">{categoryName}</h1>
-        <p className="ni-cat-page__desc">{description}</p>
-      <div className="ni-cat-page__pages">Página {currentPage}</div>
+      <header className="rd-cat-header">
+        <div className="rd-cat-header__main">
+          <p className="rd-cat-eyebrow">Sección editorial</p>
+          <h1 className="rd-cat-title">{categoryName}</h1>
+          <p className="rd-cat-desc">{description}</p>
+          <div className="rd-cat-meta">
+            {totalCount > 0 && <span>{totalCount.toLocaleString('es-NI')} publicaciones</span>}
+            <span>Página {page}</span>
+            <span>Orden cronológico</span>
+          </div>
+        </div>
+
+        <nav className="rd-cat-sections" aria-label="Explorar secciones">
+          <span className="rd-cat-sections__label">Secciones</span>
+          {navCategories.map((cat) => (
+            <Link
+              key={cat.slug}
+              href={`/categoria/${cat.slug}`}
+              className={`rd-cat-section-link${cat.slug === categorySlug ? ' rd-cat-section-link--active' : ''}`}
+              aria-current={cat.slug === categorySlug ? 'page' : undefined}
+            >
+              {cat.name}<LinkPending />
+            </Link>
+          ))}
+        </nav>
       </header>
 
-      {/* Grid de noticias */}
       {noticias.length === 0 ? (
-        <div className="ni-cat-page__empty">
-          <p>No hay noticias en esta categoría aún.</p>
-          <Link href="/" className="ni-cat-page__back">← Volver al inicio</Link>
+        <div className="rd-cat-empty">
+          <p className="rd-cat-empty__kicker">Sección en preparación</p>
+          <h2 className="rd-cat-empty__title">Aún no hay publicaciones en {categoryName}</h2>
+          <p className="rd-cat-empty__text">
+            Cuando existan notas verificadas en esta sección aparecerán aquí ordenadas por fecha de publicación.
+          </p>
+          <div className="rd-cat-empty__actions">
+            <Link href="/noticias" className="rd-cat-empty__primary">Ver todas las noticias</Link>
+            <Link href="/" className="rd-cat-empty__secondary">Volver a la portada</Link>
+          </div>
         </div>
       ) : (
-        <div className="ni-cat-page__grid">
-          {noticias.map((n, i) => (
-            <article key={n.id} className={`ni-cat-card${i === 0 ? ' ni-cat-card--featured' : ''}`}>
-              {n.imagen && (
-                <div className="ni-cat-card__thumb">
-                  <Image
-                    src={n.imagen}
-                    alt={n.titulo}
-                    fill
-                    sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 33vw"
-                    style={{ objectFit: 'cover' }}
-                    quality={75}
-                    priority={i < 3}
-                  />
-                </div>
-              )}
-              <div className="ni-cat-card__content">
-                <span className={`ni-cat-card__pill ni-cat-card__pill--${catClass(n.categoria)}`}>{n.categoria}</span>
-                <h2 className="ni-cat-card__title">
-                  <Link href={`/noticias/${n.slug}`}>{n.titulo}</Link>
+        <>
+          {featured && (
+            <section className="rd-cat-featured" aria-labelledby="rd-cat-featured-title">
+              <Link href={`/noticias/${featured.slug}`} className="rd-cat-featured__media" tabIndex={-1} aria-hidden="true">
+                <Image
+                  src={getResponsiveImageUrl(featured.imagen)}
+                  alt=""
+                  fill
+                  priority
+                  sizes="(max-width: 880px) 100vw, 720px"
+                  style={{ objectFit: 'cover' }}
+                />
+                {featured.pieFoto && <span className="rd-cat-featured__credit">{featured.pieFoto}</span>}
+              </Link>
+
+              <div className="rd-cat-featured__content">
+                <span className="rd-cat-featured__kicker">{featured.categoria || categoryName}</span>
+                <h2 id="rd-cat-featured-title" className="rd-cat-featured__title">
+                  <Link href={`/noticias/${featured.slug}`}>{featured.titulo}</Link>
                 </h2>
-                <p className="ni-cat-card__excerpt">{n.resumen || n.titulo}</p>
-                <div className="ni-cat-card__meta">
-                  <time dateTime={n.fecha} suppressHydrationWarning>{timeAgo(n.fecha)}</time>
-                  <span>• {n.autor || 'Nicaragua Informate'}</span>
+                {featuredDek && <p className="rd-cat-featured__dek">{featuredDek}</p>}
+                <div className="rd-cat-featured__meta">
+                  <time dateTime={featured.fecha}>{formatDateTime(featured.fecha)}</time>
+                  {featured.autor && <span className="rd-cat-featured__author">{featured.autor}</span>}
+                  <span>{readingMinutes(featured)} min de lectura</span>
                 </div>
+                <Link href={`/noticias/${featured.slug}`} className="rd-cat-featured__cta">
+                  Leer noticia completa <span aria-hidden="true">→</span>
+                </Link>
               </div>
-            </article>
-          ))}
-        </div>
+            </section>
+          )}
+
+          {rest.length > 0 && (
+            <section className="rd-cat-listing" aria-labelledby="rd-cat-listing-title">
+              <div className="rd-cat-listing__head">
+                <h2 id="rd-cat-listing-title">Últimas publicaciones</h2>
+                <span className="rd-cat-listing__count">{rest.length} en esta página</span>
+              </div>
+              <div className="rd-cat-grid">
+                {rest.map((noticia, index) => {
+                  const presentation = cardPresentation(index);
+                  return (
+                    <div
+                      key={noticia.slug}
+                      className={`rd-cat-card rd-cat-card--${presentation.layout}`}
+                    >
+                      <NewsCard
+                        noticia={noticia}
+                        variant={presentation.variant}
+                        priority={index < 3}
+                        relativeTime={true}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+        </>
       )}
 
-      {/* Footer de categoría */}
-      <div className="ni-cat-page__footer">
-        <Link href="/" className="ni-cat-page__back">← Volver a la portada</Link>
-      </div>
+      <footer className="rd-cat-footer">
+        <p className="rd-cat-footer__text">
+          ¿Buscas otra sección? Explora el índice completo de noticias o vuelve a la portada.
+        </p>
+        <div className="rd-cat-footer__actions">
+          <Link href="/noticias" className="rd-cat-footer__link">Ver todas las noticias</Link>
+          <Link href="/" className="rd-cat-footer__link">Volver a la portada</Link>
+        </div>
+      </footer>
     </div>
   );
 }

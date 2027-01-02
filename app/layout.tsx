@@ -9,6 +9,8 @@ import './pro-design.css';
 import './styles/tailwind.css';
 import './styles/nios.css';
 import './styles/command-center.css';
+import './styles/news-card.css';
+import './styles/noticias.css';
 import {
   buildOrganizationJsonLdEnhanced,
   buildWebSiteJsonLdEnhanced,
