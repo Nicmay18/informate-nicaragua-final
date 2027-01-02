@@ -6,6 +6,17 @@
 export function markFirstParagraphForDropCap(html: string): string {
   if (!html) return html;
 
+  // Rangos excluidos: el drop cap solo aplica al primer párrafo del CUERPO.
+  // Párrafos dentro de listas, tablas, figuras, citas o encabezados no cuentan.
+  const excludedRanges: Array<[number, number]> = [];
+  const excludedRegex = /<(ul|ol|table|figure|blockquote|h[1-6])\b[\s\S]*?<\/\1>/gi;
+  let excludedMatch: RegExpExecArray | null;
+  while ((excludedMatch = excludedRegex.exec(html)) !== null) {
+    excludedRanges.push([excludedMatch.index, excludedMatch.index + excludedMatch[0].length]);
+  }
+  const isExcluded = (index: number) =>
+    excludedRanges.some(([start, end]) => index >= start && index < end);
+
   // Buscar todos los párrafos
   const pRegex = /<p([^>]*)>([\s\S]*?)<\/p>/gi;
   let match: RegExpExecArray | null;
@@ -16,6 +27,8 @@ export function markFirstParagraphForDropCap(html: string): string {
 
   // Encontrar el primer párrafo con texto real
   while ((match = pRegex.exec(html)) !== null) {
+    if (isExcluded(match.index)) continue;
+
     const attrs = match[1];
     const content = match[2];
 
